@@ -18,9 +18,9 @@ export function standKort(stand) {
 }
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// Vaste vlag: de toolkaart op communitiesabroad.com bestaat nog niet (HTTP 404 bij het bouwen, 01-12-2026).
-// Zolang dit false is, toont de tool het stempel zonder link. Zet op true zodra de kaart 200 geeft.
-export const KAART_BESTAAT = false;
+// Vaste vlag: de toolkaart op communitiesabroad.com geeft HTTP 200 (gecontroleerd 01-12-2026, na de Peil-export op 1.18.14).
+// Staat de kaart ooit weer niet op 200, zet dit dan op false: het stempel toont dan geen link.
+export const KAART_BESTAAT = true;
 
 /** Compacte stempel, zelfde opmaak als in Vastgoedtransactie; met link naar de toolkaart zodra die bestaat. */
 export function stempelHtml(stand, versie) {
