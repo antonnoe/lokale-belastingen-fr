@@ -66,6 +66,11 @@ export function leesPeil(waarden) {
   const frais = vast(fr) ? fraisUitWaarde(fr.waarde) : null;
   const fraisParam = fr || null;
 
+  // Bereik van de opslag (majoration) op tweede woningen, als fracties uit Peil.
+  const thp = param.get('p.fr.th.taxe_habitation_residence_secondaire');
+  const zt = vast(thp) && thp.waarde && thp.waarde.majoration_zone_tendue;
+  const opslagBereik = zt && Number.isFinite(zt.min) && Number.isFinite(zt.max) ? { min: Math.round(zt.min * 1000) / 10, max: Math.round(zt.max * 1000) / 10 } : null;
+
   const regelOk = (id) => vast(regels.get(id));
   return {
     versie: waarden.peilVersie,
@@ -75,6 +80,7 @@ export function leesPeil(waarden) {
     frais,
     fraisParam,
     factor,
+    opslagBereik,
     factorPercentage: factor === null ? null : Math.round(factor * 1000) / 10,
     regel: (id) => regels.get(id) || null,
     regelVast: regelOk,

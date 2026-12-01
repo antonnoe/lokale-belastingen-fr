@@ -142,3 +142,4 @@ body.module .invoer,body.module .uitkomst{padding-left:12px;padding-right:12px}
   .niet-lijst:not(.open){margin-top:6px}
   .niet-lijst.open{margin-top:6px}
 }
+.afronding{font-size:16px;color:var(--grijs);margin:2px 0 0}

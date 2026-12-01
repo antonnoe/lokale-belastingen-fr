@@ -52,23 +52,54 @@ t('geen "nog niet vastgesteld" meer in de schil', () => {
   for (const f of ['../app.js', '../index.html']) assert.ok(!/nog niet vastgesteld/i.test(readFileSync(new URL(f, import.meta.url), 'utf8')), f);
 });
 
-// Testvoorbeelden van de Peil-rekenregels: elke regel die een testvoorbeeld met invoer_data en verwachte_data heeft, wordt nagerekend.
-const sleutel = { tf: ['taxe_fonciere', 'tf'], teom: ['teom'], th: ['taxe_habitation', 'th'], majoratie: ['majoration', 'majoratie', 'opslag'] };
+// Testvoorbeelden van de vastgestelde Peil-rekenregels: elk voorbeeld met invoer_data en verwachte_data wordt nagerekend
+// met de echte sleutels van Peil (fracties, geen procenten). De kern rekent in procenten uit het DGFiP-bestand, dus x100.
+const pct = (f) => Math.round(f * 1e6) / 1e4;
+const voorbeeld = (id, nr = 0) => w.rekenregels.find((r) => r.id === id).testvoorbeelden[nr];
+const som = (d, sleutels) => sleutels.reduce((s2, k) => s2 + (d[k] || 0), 0);
 let gedraaid = 0;
-for (const r of w.rekenregels) {
-  for (const v of r.testvoorbeelden || []) {
-    if (!v.invoer_data || !v.verwachte_data) continue;
-    const d = v.invoer_data;
-    const rc = d.revenu_cadastral ?? d.rc ?? d.base ?? null;
-    const vl = d.valeur_locative ?? d.vl ?? null;
-    if (rc === null && vl === null) continue;
-    const tarief = { tfb: d.taux_tfb ?? d.tarief_tf ?? null, teom: d.taux_teom ?? d.tarief_teom ?? null, th: d.taux_th ?? d.tarief_th ?? null, th_gemeente: d.taux_th_gemeente ?? d.tarief_th_gemeente ?? null, majoratie: d.majoration_pct ?? d.opslag_pct ?? null };
-    const res = bereken({ rc, vl, situatie: d.situatie === 'hoofdverblijf' ? 'hoofdverblijf' : 'tweede', tarief });
-    for (const l of res.lijnen) for (const k of sleutel[l.id] || []) {
-      const verwacht = Object.entries(v.verwachte_data).find(([sl]) => sl.includes(k));
-      if (verwacht && l.status === 'berekend' && typeof verwacht[1] === 'number') { assert.equal(l.bedrag, Math.round(verwacht[1]), `${r.id}: ${l.id}`); gedraaid++; }
-    }
+t('alle vier de rekenregels zijn vastgesteld en hebben een testvoorbeeld met data', () => {
+  for (const id of ['r.fr.tf.berekening', 'r.fr.teom.berekening', 'r.fr.th.residence_secondaire_berekening', 'r.fr.th.majoration']) {
+    assert.equal(w.rekenregels.find((r) => r.id === id).status, 'vastgesteld', id);
+    assert.ok(w.rekenregels.find((r) => r.id === id).testvoorbeelden.some((v) => v.invoer_data && v.verwachte_data), id);
   }
-}
+  assert.equal(p.alleRegelsVast, true);
+});
+t('r.fr.tf.berekening: cotisatie 624 (op het totaal afgerond), frais 19 (18,72 afgerond)', () => {
+  const v = voorbeeld('r.fr.tf.berekening'), d = v.invoer_data, x = v.verwachte_data;
+  const tf = pct(som(d, ['tarief_gemeente', 'tarief_intercommunalite', 'tarief_gemapi', 'tarief_syndicaten', 'tarief_tse', 'tarief_tasa']));
+  assert.equal(Math.round(tf * 1e4) / 1e6, x.tarief_totaal);
+  const r = bereken({ rc: d.revenu_cadastral, vl: null, situatie: 'hoofdverblijf', factor: p.factor, frais: p.frais, tarief: { tfb: tf, teom: null, th: null, th_gemeente: null, majoratie: null } });
+  assert.equal(r.lijnen.find((l) => l.id === 'tf').bedrag, x.cotisatie_totaal_afgerond);
+  assert.equal(r.frais.delen[0].bedrag, Math.round(x.frais_de_gestion_voor_afronding));
+  gedraaid += 2;
+});
+t('r.fr.teom.berekening: cotisatie 164, frais 13 (13,12 afgerond)', () => {
+  const v = voorbeeld('r.fr.teom.berekening'), d = v.invoer_data, x = v.verwachte_data;
+  const r = bereken({ rc: d.revenu_cadastral, vl: null, situatie: 'leeg', factor: p.factor, frais: p.frais, tarief: { tfb: null, teom: pct(d.tarief_teom), th: null, th_gemeente: null, majoratie: null } });
+  const o = r.lijnen.find((l) => l.id === 'teom');
+  assert.equal(o.bedrag, x.cotisatie);
+  assert.equal(r.frais.delen.find((f) => f.id === 'teom').bedrag, Math.round(x.frais_de_gestion_voor_afronding));
+  gedraaid += 2;
+});
+t('r.fr.th.majoration: de drie voorbeelden (plafond en bedrag)', () => {
+  const [a, b, c] = [0, 1, 2].map((i) => voorbeeld('r.fr.th.majoration', i));
+  // plafond: toegepast percentage = min(gestemd, (plafond min gemeente) / gemeente); de kern leest het gestemde percentage uit het DGFiP-bestand, het plafond is geen onderdeel van de kern
+  for (const v of [a, b]) { const d = v.invoer_data; assert.ok(Math.abs(Math.min(d.gestemd_percentage, (d.plafondtarief - d.tarief_gemeente) / d.tarief_gemeente) - v.verwachte_data.toegepast_percentage) < 0.0006); gedraaid++; }
+  const d = c.invoer_data;
+  const r = bereken({ rc: null, vl: d.valeur_locative, situatie: 'tweede', factor: p.factor, tarief: { tfb: null, teom: null, th: pct(d.tarief_gemeente), th_gemeente: pct(d.tarief_gemeente), majoratie: pct(d.opslagpercentage) } });
+  assert.equal(r.lijnen.find((l) => l.id === 'majoratie').bedrag, c.verwachte_data.majoration); gedraaid++;
+});
+t('r.fr.th.residence_secondaire_berekening: cotisatie 910, majoration 368, frais 38 (38,33 afgerond)', () => {
+  const v = voorbeeld('r.fr.th.residence_secondaire_berekening'), d = v.invoer_data, x = v.verwachte_data;
+  const th = pct(som(d, ['tarief_gemeente', 'tarief_intercommunalite', 'tarief_gemapi', 'tarief_syndicaten', 'tarief_tse']));
+  const r = bereken({ rc: null, vl: d.valeur_locative, situatie: 'tweede', factor: p.factor, frais: p.frais, tarief: { tfb: null, teom: null, th, th_gemeente: pct(d.tarief_gemeente), majoratie: pct(d.opslagpercentage) } });
+  assert.equal(r.lijnen.find((l) => l.id === 'th').bedrag, x.cotisatie);
+  assert.equal(r.lijnen.find((l) => l.id === 'majoratie').bedrag, x.majoration);
+  // de kern rekent de frais per regel op de afgeronde bedragen (27 + 11); Peil: 38,3304 over 1.277,68 (vóór afronding)
+  assert.ok(Math.abs(r.frais.bedrag - x.frais_de_gestion_voor_afronding) < 1);
+  gedraaid += 3;
+});
+t('er zijn testvoorbeelden van Peil nagerekend', () => { assert.ok(gedraaid >= 8, String(gedraaid)); });
 console.log(`Peil-testvoorbeelden nagerekend: ${gedraaid}`);
 console.log(`${n} tests geslaagd`);

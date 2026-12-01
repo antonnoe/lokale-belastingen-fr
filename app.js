@@ -213,7 +213,15 @@ function nieuwsteJaar(g) { return Object.keys(g.jaren).map(Number).sort((a, b) =
 
 function bronRegel(id, jaar) {
   const rr = peil && peil.regelVast(RR[id]);
-  return h('span', { class: 'bron' }, `DGFiP ${jaar}` + (rr ? ' · Peil-rekenregel' : ''));
+  let extra = '';
+  if (rr) {
+    extra = ' · Peil';
+    if (id === 'majoratie') {
+      const b = peil.opslagBereik;
+      extra = b ? ` · Peil: ${b.min} tot ${b.max} procent, CGI art. 1407 ter` : ' · Peil, CGI art. 1407 ter';
+    }
+  }
+  return h('span', { class: 'bron' }, `DGFiP ${jaar}` + extra);
 }
 
 function rij(naam, hoe, bron, bedrag, klasse) {
@@ -276,6 +284,7 @@ function dossierTekst(g, res, jaar, inv) {
   }
   regels.push(r(res.frais.geteld ? `Beheerskosten (frais de gestion): ${euro(res.frais.bedrag)}` : 'Beheerskosten (frais de gestion): niet geteld'));
   regels.push('', `Totaal per jaar: ${euro(res.totaal)} (ongeveer ${euro(res.perMaand)} per maand)`);
+  regels.push('', 'Het bedrag op de aanslag kan enkele euro\'s afwijken door afronding.');
   regels.push('', `Raming met de tarieven van ${jaar}; de aanslag van ${jaar + 1} gebruikt de tarieven van dat jaar en kan afwijken.`);
   regels.push(`Bron tarieven: DGFiP, Fiscalité locale des particuliers, Licence Ouverte 2.0. Gerekend met Peil, versie ${peil.versie}, stand ${standNl(peil.stand)}.`);
   return regels.join('\n');
@@ -400,7 +409,7 @@ function renderUitkomst(g) {
     h('caption', { class: 'sr-only', style: 'position:absolute;left:-9999px' }, 'Lokale belastingen per jaar'),
     h('tbody', {}, lijnRijen(res, g, jaar),
       h('tr', { class: 'totaal' }, h('th', { scope: 'row' }, 'Totaal per jaar'), h('td', {}, euro(res.totaal)))));
-  wrap.append(tabel, h('p', { class: 'maand' }, `Reserveer ongeveer ${euro(res.perMaand)} per maand`));
+  wrap.append(tabel, h('p', { class: 'maand' }, `Reserveer ongeveer ${euro(res.perMaand)} per maand`), h('p', { class: 'afronding' }, 'Per regel afgerond op hele euro\'s, zoals op de aanslag. Het bedrag op uw aanslag kan daardoor enkele euro\'s afwijken.'));
   if (res.onvolledig) wrap.append(h('p', { class: 'melding' }, 'Let op: een of meer regels zijn niet meegeteld. Het totaal is dus te laag.'));
 
   // Wat verandert er?

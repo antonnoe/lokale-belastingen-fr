@@ -1,5 +1,5 @@
 {
-  "peilVersie": "1.18.12",
+  "peilVersie": "1.18.13",
   "stand": "2026-12-01",
   "toelichting": "Kopie van de waarden en regels uit Peil, het parameterregister van Communities Abroad, voor zover deze tool ze gebruikt. Bijwerken met scripts/sync-peil.mjs; test/peil.test.mjs bewaakt dat de tool ermee overeenkomt.",
   "parameters": [
@@ -190,7 +190,7 @@
       "id": "r.fr.teom.berekening",
       "naam": "Berekening van de afvalstoffenheffing (TEOM) op een woning",
       "naam_fr": "Calcul de la taxe d'enlèvement des ordures ménagères",
-      "status": "te_verifieren",
+      "status": "vastgesteld",
       "omschrijving": "Een gemeente die ten minste de inzameling van huishoudelijk afval verzorgt, of haar intercommunalité, kan een TEOM instellen (art. 1520 CGI). De TEOM rust op alle eigendommen die onder de taxe foncière bâtie vallen of daarvan tijdelijk zijn vrijgesteld (art. 1521 I CGI). De grondslag is het netto-inkomen dat de grondslag van de taxe foncière is (art. 1522 I CGI, verwijzend naar art. 1388): het revenu cadastral. De aanslag is die grondslag maal het TEOM-tarief van de gemeente of van de zone waarin de woning ligt; daarbovenop komen frais de gestion van 8 procent (3,6 procent, art. 1641 I B 1 d, plus 4,4 procent, art. 1641 II). Een gemeente kan de waarde per woning plafonneren (art. 1522 II) en een intercommunalité kan een part incitative toevoegen (art. 1522 bis); in de eerste vijf jaar van die part incitative zijn de frais 3 procent (art. 1641 I A h). Heft de gemeente een redevance (REOM) in plaats van de TEOM, dan is er geen TEOM (art. 1520 III). Afronding (art. 1657 1 CGI): de grondslag wordt op de hele euro afgerond, 50 cent telt als een hele euro; de cotisaties en het bedrag van opslagen, verminderingen en ontheffingen worden op dezelfde manier afgerond; het verschil dat door de afronding van tarieven en cotisaties ontstaat, komt ten laste of ten gunste van wat de Staat als frais ontvangt. Niet uit de tekst vast te stellen: of de cotisatie per collectiviteit (gemeente, intercommunalité, GEMAPI) of op het totaal wordt afgerond, en of het bedrag van de frais de gestion zelf op de hele euro wordt afgerond; art. 1657, BOI-IF-TFB-30 § 1, BOI-IF-TH-30 § 1 en BOI-IF-AUT-40 zeggen dat niet. De testvoorbeelden geven daarom bedragen vóór afronding; het bedrag op de aanslag kan er enkele euro's van afwijken.",
       "gebruikt_parameters": [
         "p.fr.tf.taxe_fonciere",
@@ -232,7 +232,7 @@
       "id": "r.fr.tf.berekening",
       "naam": "Berekening van de taxe foncière op een woning",
       "naam_fr": "Calcul de la taxe foncière sur les propriétés bâties",
-      "status": "te_verifieren",
+      "status": "vastgesteld",
       "omschrijving": "De taxe foncière sur les propriétés bâties wordt elk jaar geheven op bebouwde eigendommen in Frankrijk (art. 1380 CGI), naar de toestand op 1 januari van het belastingjaar (art. 1415 CGI). De grondslag is de valeur locative cadastrale min 50 procent voor beheer, verzekering, afschrijving, onderhoud en herstel (art. 1388 CGI); dat is het revenu cadastral dat op de aanslag staat. De aanslag is die grondslag, afgerond op hele euro's, maal de som van de tarieven die gemeente en intercommunalité voor dat jaar stemmen (art. 1636 B sexies CGI, vóór 15 april, art. 1639 A CGI), plus waar van toepassing de tarieven van syndicats, taxes spéciales d'équipement, TASA en GEMAPI. Daarbovenop komen de frais de gestion van de Staat (p.fr.lokaal.frais_de_gestion): 3 procent op de delen van gemeente, intercommunalité en GEMAPI (art. 1641 I A a en g, II). Afronding (art. 1657 1 CGI): de grondslag wordt op de hele euro afgerond, 50 cent telt als een hele euro; de cotisaties en het bedrag van opslagen, verminderingen en ontheffingen worden op dezelfde manier afgerond; het verschil dat door de afronding van tarieven en cotisaties ontstaat, komt ten laste of ten gunste van wat de Staat als frais ontvangt. Niet uit de tekst vast te stellen: of de cotisatie per collectiviteit (gemeente, intercommunalité, GEMAPI) of op het totaal wordt afgerond, en of het bedrag van de frais de gestion zelf op de hele euro wordt afgerond; art. 1657, BOI-IF-TFB-30 § 1, BOI-IF-TH-30 § 1 en BOI-IF-AUT-40 zeggen dat niet. De testvoorbeelden geven daarom bedragen vóór afronding; het bedrag op de aanslag kan er enkele euro's van afwijken.",
       "gebruikt_parameters": [
         "p.fr.tf.taxe_fonciere",
@@ -280,7 +280,7 @@
       "id": "r.fr.th.majoration",
       "naam": "Opslag op de taxe d'habitation voor een tweede woning (majoration)",
       "naam_fr": "Majoration de la taxe d'habitation sur les résidences secondaires",
-      "status": "te_verifieren",
+      "status": "vastgesteld",
       "omschrijving": "In aangewezen gemeenten kan de gemeenteraad bij besluit het deel van de taxe d'habitation sur les résidences secondaires dat de gemeente toekomt, verhogen met een percentage tussen 5 en 60 procent (art. 1407 ter I eerste alinea CGI). De opslag is de grondslag, afgerond op hele euro's, maal het gemeentelijke tarief, maal het opslagpercentage (BOFiP BOI-IF-TH-70 § 100). Wettelijke grens: het gemeentelijke tarief plus het gemeentelijke tarief maal het opslagpercentage mag het plafondtarief van art. 1636 B septies niet overschrijden (art. 1407 ter I derde alinea); het toegepaste percentage is dus het gestemde percentage of, als dat lager is, (plafondtarief min gemeentelijk tarief) gedeeld door het gemeentelijke tarief (BOI-IF-TH-70 § 135). Het bedrag van de opslag wordt op de hele euro afgerond, 50 cent telt als een hele euro (art. 1657 1 CGI: \"Il en est de même du montant des majorations\"). De frais de gestion gelden voor de verhoogde cotisatie (BOI-IF-TH-70 § 110). Op verzoek wordt de opslag kwijtgescholden voor wie beroepshalve elders moet wonen, wie duurzaam in een zorginstelling verblijft en wie de woning buiten zijn wil niet als hoofdverblijf kan gebruiken (art. 1407 ter II).",
       "gebruikt_parameters": [
         "p.fr.th.taxe_habitation_residence_secondaire",
@@ -346,7 +346,7 @@
       "id": "r.fr.th.residence_secondaire_berekening",
       "naam": "Berekening van de taxe d'habitation op een tweede woning",
       "naam_fr": "Calcul de la taxe d'habitation sur les résidences secondaires",
-      "status": "te_verifieren",
+      "status": "vastgesteld",
       "omschrijving": "De taxe d'habitation sur les résidences secondaires wordt berekend op de valeur locative van de woning en haar bijgebouwen, zoals garages, tuinen en parken (art. 1409 CGI). Anders dan bij de taxe foncière gaat er geen 50 procent af: de grondslag is de volle valeur locative cadastrale, afgerond op hele euro's (BOFiP BOI-IF-TH-30 § 1). Er gaat geen abattement van de grondslag af: art. 1409 noemt geen aftrek, en art. 1411, dat de abattements regelde, is ingetrokken door art. 16 van de loi de finances pour 2020 (Légifrance bij dat artikel: \"A abrogé les dispositions suivantes\", met onder het CGI \"Art. 1411, Art. 1413 bis\"). De aanslag is die grondslag maal de som van de tarieven die gemeente en intercommunalité stemmen (art. 1636 B sexies), plus waar van toepassing syndicats, taxes spéciales d'équipement en GEMAPI; daarbij komt de majoration als de gemeente die heft (r.fr.th.majoration) en daarover frais de gestion van 3 procent (art. 1641 I A c en II). Of de woning onder de belasting valt, volgt uit d.fr.th.residence_secondaire. Afronding (art. 1657 1 CGI): de grondslag wordt op de hele euro afgerond, 50 cent telt als een hele euro; de cotisaties en het bedrag van opslagen, verminderingen en ontheffingen worden op dezelfde manier afgerond; het verschil dat door de afronding van tarieven en cotisaties ontstaat, komt ten laste of ten gunste van wat de Staat als frais ontvangt. Niet uit de tekst vast te stellen: of de cotisatie per collectiviteit (gemeente, intercommunalité, GEMAPI) of op het totaal wordt afgerond, en of het bedrag van de frais de gestion zelf op de hele euro wordt afgerond; art. 1657, BOI-IF-TFB-30 § 1, BOI-IF-TH-30 § 1 en BOI-IF-AUT-40 zeggen dat niet. Het testvoorbeeld geeft daarom frais en totaal vóór afronding; het bedrag op de aanslag kan er enkele euro's van afwijken.",
       "gebruikt_parameters": [
         "p.fr.th.taxe_habitation_residence_secondaire",
@@ -399,7 +399,7 @@
     {
       "id": "d.fr.th.residence_secondaire",
       "naam": "Wanneer telt een woning als tweede woning voor de taxe d'habitation",
-      "status": "te_verifieren",
+      "status": "vastgesteld",
       "vraag": "Moet voor deze woning taxe d'habitation sur les résidences secondaires worden betaald, en door wie?",
       "uitkomsten": [
         {

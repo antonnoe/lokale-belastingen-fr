@@ -4,7 +4,7 @@
 // gebruikt. De tool leest alleen deze kopie; er is geen runtime-afhankelijkheid van Peil.
 // Zelfde werkwijze als antonnoe/cafeclaude (scripts/sync-peil-feiten.mjs).
 //
-// Gebruik: node scripts/sync-peil.mjs <pad naar peil-nl-fr/data>   (de map met register.json)
+// Gebruik: node scripts/sync-peil.mjs <pad naar peil-nl-fr/data>   (de map met register.json, of register.json zelf)
 // Draaien na elke nieuwe Peil-versie en bij de ijkmomenten half april en half december.
 // Daarna: npm test.
 //
@@ -37,7 +37,9 @@ const NIET_MEE = new Set(['opmerkingen_intern', 'verificaties', 'verificatie_doo
 const schoon = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !NIET_MEE.has(k)));
 const eigen = (o) => (o.gebruikt_in || []).some((g) => g.repo === REPO);
 
-const dir = process.argv[2];
+const arg = process.argv[2];
+// Accepteert de map met register.json (npm run sync-peil) of het pad naar register.json zelf (signaalroute van Peil).
+const dir = arg && arg.endsWith('.json') ? dirname(arg) : arg;
 if (!dir) { console.error('Gebruik: node scripts/sync-peil.mjs <peil-nl-fr/data>'); process.exit(1); }
 const lees = (f) => JSON.parse(readFileSync(join(dir, f), 'utf8'));
 const reg = lees('register.json');
