@@ -17,14 +17,20 @@ export function afrondEuro(x) {
   return Math.round(x + 1e-9);
 }
 
-/** Cadastrale grondslagen. De valeur locative is tweemaal het revenu cadastral (Peil: grondslag 50 %). */
-export function grondslagen({ rc, vl }) {
+/**
+ * Cadastrale grondslagen. De factor tussen revenu cadastral en valeur locative komt uit Peil
+ * (p.fr.tf.taxe_fonciere, art. 1388) en staat hier niet: het revenu cadastral is `factor` maal de
+ * valeur locative (als fractie). Zonder factor kan er niets worden afgeleid; dan blijft het
+ * ontbrekende veld leeg en doet de bijbehorende regel niet mee.
+ */
+export function grondslagen({ rc, vl, factor = null }) {
   const heeftRc = Number.isFinite(rc) && rc > 0;
   const heeftVl = Number.isFinite(vl) && vl > 0;
+  const f = Number.isFinite(factor) && factor > 0 ? factor : null;
   if (!heeftRc && !heeftVl) return { rc: null, vl: null, afgeleid: null };
   if (heeftRc && heeftVl) return { rc, vl, afgeleid: null };
-  if (heeftRc) return { rc, vl: rc * 2, afgeleid: 'vl' };
-  return { rc: vl / 2, vl, afgeleid: 'rc' };
+  if (heeftRc) return f ? { rc, vl: rc / f, afgeleid: 'vl' } : { rc, vl: null, afgeleid: null };
+  return f ? { rc: vl * f, vl, afgeleid: 'rc' } : { rc: null, vl, afgeleid: null };
 }
 
 const geheel = (n) => Math.round(n);
@@ -35,7 +41,9 @@ const geheel = (n) => Math.round(n);
  * @param {number|null} inv.vl          valeur locative (aanslag taxe d'habitation)
  * @param {'tweede'|'hoofdverblijf'|'leeg'} inv.situatie
  * @param {object} inv.tarief           {tfb, tfnb, teom, th, th_gemeente, majoratie} in procent, uit het DGFiP-bestand
- * @param {object|null} inv.frais       {tf, teom, th, majoratie} in procent, uit Peil; null = niet vastgesteld
+ * @param {number|null} inv.factor      revenu cadastral als fractie van de valeur locative, uit Peil
+ * @param {object|null} inv.frais       {tf, teom, th} als fractie (0,03 = 3 procent), uit Peil; null = niet vastgesteld.
+ *                                      De frais van de taxe d'habitation gelden ook over de majoration (BOI-IF-TH-70 § 110).
  */
 export function bereken(inv) {
   const { situatie, tarief, frais = null } = inv;
@@ -72,17 +80,20 @@ export function bereken(inv) {
     lijnen.push({ id: 'th', bedrag: 0, status: situatie === 'hoofdverblijf' ? 'hoofdverblijf' : 'leeg' });
   }
 
-  // Beheerskosten: alleen als Peil ze heeft vastgesteld; per regel het percentage uit Peil.
+  // Beheerskosten: alleen als Peil ze heeft vastgesteld; per regel de fractie uit Peil, over de al
+  // afgeronde cotisatie van die regel. Het bedrag zelf wordt op de hele euro afgerond: art. 1657 CGI
+  // zegt dat niet uitdrukkelijk (Peil: "niet vastgesteld"), dit is de keuze die optelbaar en
+  // narekenbaar blijft. De majoration valt onder de frais van de taxe d'habitation.
   let fraisBedrag = null;
   const fraisDelen = [];
   if (frais) {
     fraisBedrag = 0;
     for (const l of lijnen) {
       if (l.status !== 'berekend') continue;
-      const pct = frais[l.id];
-      if (pct == null) continue;
-      const b = afrondEuro(l.bedrag * pct / 100);
-      fraisDelen.push({ id: l.id, pct, bedrag: b });
+      const fractie = l.id === 'majoratie' ? frais.th : frais[l.id];
+      if (!Number.isFinite(fractie)) continue;
+      const b = afrondEuro(l.bedrag * fractie);
+      fraisDelen.push({ id: l.id, fractie, bedrag: b });
       fraisBedrag += b;
     }
   }
@@ -104,7 +115,11 @@ export function verschilTussenJaren(inv, tariefOud, tariefNieuw) {
   return { oud: a.totaal, nieuw: b.totaal, verschil: b.totaal - a.totaal };
 }
 
-/** Vergelijking met het totaal op de aanslag van de gebruiker. */
+/**
+ * Vergelijking met het totaal op de aanslag van de gebruiker.
+ * Een groot verschil met bezwaarverwijzing komt alleen voor als de aanslag HOGER is dan de raming;
+ * bij een lagere aanslag wijst de uitkomst op een mogelijke vrijstelling of ontheffing.
+ */
 export function vergelijk(berekend, aanslag, { jaarVerschil = null } = {}) {
   if (!Number.isFinite(aanslag) || aanslag <= 0) return null;
   const verschil = aanslag - berekend.totaal;
@@ -120,11 +135,11 @@ export function vergelijk(berekend, aanslag, { jaarVerschil = null } = {}) {
     if (!berekend.frais.geteld) oorzaken.push('beheerskosten');
     oorzaken.push('grond_bijgebouw');
   } else {
-    oorzaken.push('jaar', 'vrijstelling', 'grond_bijgebouw');
+    oorzaken.push('vrijstelling', 'jaar', 'grond_bijgebouw');
   }
   oorzaken.push('fout');
   const verklaardDoorTarief = jaarVerschil != null && Math.abs(verschil) <= Math.abs(jaarVerschil) * 1.5 + 2;
-  return { verschil, pct, uitkomst: verschil > 0 ? 'hoger' : 'lager', oorzaken, briefhulp: groot && !verklaardDoorTarief };
+  return { verschil, pct, uitkomst: verschil > 0 ? 'hoger' : 'lager', oorzaken, briefhulp: verschil > 0 && groot && !verklaardDoorTarief };
 }
 
 /** Euro's in Nederlandse notatie, hele euro's. */

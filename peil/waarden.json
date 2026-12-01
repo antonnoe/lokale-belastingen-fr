@@ -1,8 +1,89 @@
 {
-  "peilVersie": "1.18.9",
+  "peilVersie": "1.18.12",
   "stand": "2026-12-01",
   "toelichting": "Kopie van de waarden en regels uit Peil, het parameterregister van Communities Abroad, voor zover deze tool ze gebruikt. Bijwerken met scripts/sync-peil.mjs; test/peil.test.mjs bewaakt dat de tool ermee overeenkomt.",
   "parameters": [
+    {
+      "id": "p.fr.lokaal.frais_de_gestion",
+      "naam": "Frais de gestion op de lokale belastingen van een woning",
+      "naam_fr": "Frais de gestion de la fiscalité directe locale",
+      "waarde": {
+        "taxe_fonciere_bati": 0.03,
+        "taxe_habitation_residences_secondaires": 0.03,
+        "teom": 0.08,
+        "teom_part_incitative_eerste_vijf_jaar": 0.03,
+        "gemapi": 0.03
+      },
+      "waarde_weergave": "Taxe foncière op bebouwd eigendom 3 procent; taxe d'habitation op tweede woningen 3 procent; GEMAPI 3 procent; TEOM 8 procent, in de eerste vijf jaar van een part incitative 3 procent",
+      "eenheid": "procent van de cotisatie",
+      "geldig_jaar": "2026",
+      "status": "vastgesteld",
+      "bron_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053546093",
+      "bron_kenmerk": "CGI art. 1641 (LEGIARTI000053546093, versie sinds 21-02-2026), I A (2 procent: a taxe foncière bâtie, c taxe d'habitation sur les résidences secondaires, g GEMAPI, h TEOM in de eerste vijf jaar van een part incitative), I B 1 d (3,6 procent: TEOM), II (1 procent op de belastingen van I A; 5,4 procent op die van I B, verlaagd tot 4,4 procent voor belastingen ten gunste van gemeenten en hun groeperingen), gelezen in de Légifrance-snapshot van 01-12-2026. Aanslagjaren: de versie van 21-02-2026 geldt volgens haar nota vanaf de aanslagen 2027; voor de aanslagen 2026 geldt de vorige versie, die alleen verschilt in twee zinsdelen over de taxe sur la vacance des locaux d'habitation (LOI n° 2026-103 du 19 février 2026 de finances pour 2026, art. 108 I 12° en IX A, snapshot JORFTEXT000053508155). De percentages zijn in beide versies gelijk",
+      "verificatiedatum": "2026-12-01",
+      "aangekondigde_wijziging": null,
+      "testvoorbeelden": null
+    },
+    {
+      "id": "p.fr.lokaal.tarieven_gemeenten",
+      "naam": "Tarieven van de lokale belastingen per gemeente (DGFiP-dataset)",
+      "naam_fr": "Fiscalité locale des particuliers",
+      "waarde": {
+        "dataset": "fiscalite-locale-des-particuliers",
+        "producent": "DGFiP",
+        "licentie": "Licence Ouverte v2.0 (Etalab)",
+        "jaren": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "laatste_update": "2026-05-21",
+        "rijen": 174668,
+        "sleutel": [
+          "exercice",
+          "insee_com"
+        ],
+        "velden": {
+          "taxe_fonciere_bati": [
+            "e12vote",
+            "e22",
+            "e32vote",
+            "e52",
+            "e52a",
+            "e52tasa",
+            "e52ggemapi",
+            "taux_global_tfb"
+          ],
+          "teom": [
+            "taux_plein_teom"
+          ],
+          "taxe_habitation": [
+            "h12vote",
+            "h22",
+            "h32vote",
+            "h52",
+            "h52a",
+            "h52ggemapi",
+            "taux_global_th"
+          ],
+          "majoration": [
+            "ind_majothrs",
+            "thsurtaxrstau"
+          ]
+        }
+      },
+      "waarde_weergave": "Dataset Fiscalité locale des particuliers van de DGFiP op data.economie.gouv.fr, Licence Ouverte 2.0, jaren 2021 tot en met 2025, laatst bijgewerkt op 21 mei 2026; Peil legt de bron en de opbouw vast, geen tarief per gemeente",
+      "eenheid": "procent per gemeente",
+      "geldig_jaar": "2025",
+      "status": "vastgesteld",
+      "bron_url": "https://data.economie.gouv.fr/explore/dataset/fiscalite-locale-des-particuliers/",
+      "bron_kenmerk": "data.economie.gouv.fr, dataset Fiscalité locale des particuliers (producent DGFiP), metadata en veldbeschrijving via de Opendatasoft-API (https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/fiscalite-locale-des-particuliers) gelezen op 01-12-2026: Licence Ouverte v2.0 (Etalab), laatst bijgewerkt 21-05-2026, 174.668 rijen, jaren 2021 tot en met 2025; vastgesteld is hier de bron en de opbouw, geen tarief",
+      "verificatiedatum": "2026-12-01",
+      "aangekondigde_wijziging": null,
+      "testvoorbeelden": null
+    },
     {
       "id": "p.fr.lpf.bezwaartermijn",
       "naam": "Uiterste datum voor een bezwaar",
@@ -19,6 +100,25 @@
       "bron_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054553358",
       "bron_kenmerk": "LPF R*196-1 (LEGIARTI000054553358) en R*196-2 (LEGIARTI000054553347), beide versie sinds 30-07-2026, DILA LEGI",
       "verificatiedatum": "2026-10-26",
+      "aangekondigde_wijziging": null,
+      "testvoorbeelden": null
+    },
+    {
+      "id": "p.fr.tf.herziening_valeurs_locatives_habitation",
+      "naam": "Herziening van de kadastrale huurwaarden van woningen: jaar van inwerkingtreding",
+      "naam_fr": "Révision des valeurs locatives des locaux d'habitation",
+      "waarde": {
+        "resultaten_in_grondslag_vanaf": 2031,
+        "referentiedatum_huurmarkt": "2028-01-01",
+        "rapport_parlement_uiterlijk": "2029-09-01"
+      },
+      "waarde_weergave": "De herziene huurwaarden van woningen tellen mee vanaf de grondslagen van 2031; referentiedatum van de huurmarkt 1 januari 2028; rapport aan het parlement uiterlijk 1 september 2029",
+      "eenheid": "jaartal",
+      "geldig_jaar": "2026",
+      "status": "vastgesteld",
+      "bron_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000055125241",
+      "bron_kenmerk": "Loi n° 2019-1479 du 28 décembre 2019 de finances pour 2020, art. 146 (geconsolideerde versie LEGIARTI000055125241, in werking sinds 23-11-2026), II B 1 (referentiedatum huurmarkt 1 januari 2028), V A (resultaten meegenomen vanaf de grondslagen van 2031), gelezen in de Légifrance-snapshot van 01-12-2026; wijziging door LOI n° 2026-103 du 19 février 2026 de finances pour 2026, art. 106 II (2025 wordt 2028, 2028 wordt 2031), gelezen in snapshot JORFTEXT000053508155",
+      "verificatiedatum": "2026-12-01",
       "aangekondigde_wijziging": null,
       "testvoorbeelden": null
     },
@@ -85,6 +185,260 @@
       "testvoorbeelden": null
     }
   ],
-  "rekenregels": [],
-  "duidingsregels": []
+  "rekenregels": [
+    {
+      "id": "r.fr.teom.berekening",
+      "naam": "Berekening van de afvalstoffenheffing (TEOM) op een woning",
+      "naam_fr": "Calcul de la taxe d'enlèvement des ordures ménagères",
+      "status": "te_verifieren",
+      "omschrijving": "Een gemeente die ten minste de inzameling van huishoudelijk afval verzorgt, of haar intercommunalité, kan een TEOM instellen (art. 1520 CGI). De TEOM rust op alle eigendommen die onder de taxe foncière bâtie vallen of daarvan tijdelijk zijn vrijgesteld (art. 1521 I CGI). De grondslag is het netto-inkomen dat de grondslag van de taxe foncière is (art. 1522 I CGI, verwijzend naar art. 1388): het revenu cadastral. De aanslag is die grondslag maal het TEOM-tarief van de gemeente of van de zone waarin de woning ligt; daarbovenop komen frais de gestion van 8 procent (3,6 procent, art. 1641 I B 1 d, plus 4,4 procent, art. 1641 II). Een gemeente kan de waarde per woning plafonneren (art. 1522 II) en een intercommunalité kan een part incitative toevoegen (art. 1522 bis); in de eerste vijf jaar van die part incitative zijn de frais 3 procent (art. 1641 I A h). Heft de gemeente een redevance (REOM) in plaats van de TEOM, dan is er geen TEOM (art. 1520 III). Afronding (art. 1657 1 CGI): de grondslag wordt op de hele euro afgerond, 50 cent telt als een hele euro; de cotisaties en het bedrag van opslagen, verminderingen en ontheffingen worden op dezelfde manier afgerond; het verschil dat door de afronding van tarieven en cotisaties ontstaat, komt ten laste of ten gunste van wat de Staat als frais ontvangt. Niet uit de tekst vast te stellen: of de cotisatie per collectiviteit (gemeente, intercommunalité, GEMAPI) of op het totaal wordt afgerond, en of het bedrag van de frais de gestion zelf op de hele euro wordt afgerond; art. 1657, BOI-IF-TFB-30 § 1, BOI-IF-TH-30 § 1 en BOI-IF-AUT-40 zeggen dat niet. De testvoorbeelden geven daarom bedragen vóór afronding; het bedrag op de aanslag kan er enkele euro's van afwijken.",
+      "gebruikt_parameters": [
+        "p.fr.tf.taxe_fonciere",
+        "p.fr.lokaal.frais_de_gestion",
+        "p.fr.lokaal.tarieven_gemeenten"
+      ],
+      "gebruikt_rekenregels": [
+        "r.fr.tf.berekening"
+      ],
+      "volgorde": "na r.fr.tf.berekening, met dezelfde grondslag",
+      "bron_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041465041",
+      "bron_kenmerk": "CGI art. 1520 (LEGIARTI000037986339), 1521 (LEGIARTI000031816695), 1522 (LEGIARTI000041465041, versie sinds 01-01-2023), 1522 bis (LEGIARTI000048837421), 1641 (LEGIARTI000053546093, versie sinds 21-02-2026), gelezen in de Légifrance-snapshots van 01-12-2026; afronding: CGI art. 1657 1 (LEGIARTI000051219510, versie sinds 16-02-2025), BOFiP BOI-IF-TFB-30 § 1 en BOI-IF-AUT-40, gelezen op 01-12-2026",
+      "verificatiedatum": "2026-12-01",
+      "testvoorbeelden": [
+        {
+          "invoer": "revenu cadastral 2.000 euro; gemeente Les Houches, TEOM-tarief 2025 (taux plein) 8,20 procent; geen plafonnering, geen part incitative",
+          "verwachte_uitkomst": "TEOM 164 euro (164,00 vóór afronding, in hele euro's ook op de aanslag); vóór afronding frais de gestion 13,12 euro en samen 177,12 euro",
+          "toelichting": "Narekenbaar voorbeeld, geen officieel rekenvoorbeeld. Herkomst: grondslag gekozen invoer, gelijk aan die van r.fr.tf.berekening (art. 1522 I); tarief het veld taux_plein_teom van Les Houches (INSEE 74143), DGFiP-dataset Fiscalité locale des particuliers, exercice 2025, opgehaald via de API op 01-12-2026; 8 procent frais is 3,6 procent (art. 1641 I B 1 d) plus 4,4 procent (art. 1641 II, tarief voor belastingen ten gunste van gemeenten en hun groeperingen). 2.000 maal 8,20 procent is 164,00; 8 procent daarvan is 13,12. Afronding volgens art. 1657 1 CGI: de TEOM is één cotisatie van 164,00 euro, dus 164 euro op de aanslag. Of het bedrag van de frais zelf wordt afgerond, zegt de tekst niet; daarom staan frais en totaal vóór afronding.",
+          "invoer_data": {
+            "revenu_cadastral": 2000,
+            "tarief_teom": 0.082,
+            "part_incitative": false
+          },
+          "verwachte_data": {
+            "grondslag": 2000,
+            "cotisatie": 164,
+            "frais_de_gestion_voor_afronding": 13.12,
+            "totaal_voor_afronding": 177.12
+          }
+        }
+      ],
+      "uitzonderingen": [
+        "Het tarief in de DGFiP-dataset is het volle tarief zonder bijzondere zones; werkt de gemeente met zones (art. 1636 B undecies), dan kan het tarief van de woning afwijken. De aanslag zelf is dan doorslaggevend.",
+        "De part incitative (art. 1522 bis) hangt af van de hoeveelheid afval en staat niet in de dataset; zij wordt niet gemodelleerd.",
+        "Bij verhuur kan de eigenaar de TEOM als charge récupérable op de huurder verhalen (service-public F59); dat verandert de aanslag niet."
+      ]
+    },
+    {
+      "id": "r.fr.tf.berekening",
+      "naam": "Berekening van de taxe foncière op een woning",
+      "naam_fr": "Calcul de la taxe foncière sur les propriétés bâties",
+      "status": "te_verifieren",
+      "omschrijving": "De taxe foncière sur les propriétés bâties wordt elk jaar geheven op bebouwde eigendommen in Frankrijk (art. 1380 CGI), naar de toestand op 1 januari van het belastingjaar (art. 1415 CGI). De grondslag is de valeur locative cadastrale min 50 procent voor beheer, verzekering, afschrijving, onderhoud en herstel (art. 1388 CGI); dat is het revenu cadastral dat op de aanslag staat. De aanslag is die grondslag, afgerond op hele euro's, maal de som van de tarieven die gemeente en intercommunalité voor dat jaar stemmen (art. 1636 B sexies CGI, vóór 15 april, art. 1639 A CGI), plus waar van toepassing de tarieven van syndicats, taxes spéciales d'équipement, TASA en GEMAPI. Daarbovenop komen de frais de gestion van de Staat (p.fr.lokaal.frais_de_gestion): 3 procent op de delen van gemeente, intercommunalité en GEMAPI (art. 1641 I A a en g, II). Afronding (art. 1657 1 CGI): de grondslag wordt op de hele euro afgerond, 50 cent telt als een hele euro; de cotisaties en het bedrag van opslagen, verminderingen en ontheffingen worden op dezelfde manier afgerond; het verschil dat door de afronding van tarieven en cotisaties ontstaat, komt ten laste of ten gunste van wat de Staat als frais ontvangt. Niet uit de tekst vast te stellen: of de cotisatie per collectiviteit (gemeente, intercommunalité, GEMAPI) of op het totaal wordt afgerond, en of het bedrag van de frais de gestion zelf op de hele euro wordt afgerond; art. 1657, BOI-IF-TFB-30 § 1, BOI-IF-TH-30 § 1 en BOI-IF-AUT-40 zeggen dat niet. De testvoorbeelden geven daarom bedragen vóór afronding; het bedrag op de aanslag kan er enkele euro's van afwijken.",
+      "gebruikt_parameters": [
+        "p.fr.tf.taxe_fonciere",
+        "p.fr.lokaal.frais_de_gestion",
+        "p.fr.lokaal.tarieven_gemeenten",
+        "p.fr.tf.revalorisation_valeurs_locatives"
+      ],
+      "gebruikt_rekenregels": [],
+      "volgorde": "eerste regel van de keten; de grondslag is ook die van r.fr.teom.berekening",
+      "bron_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006311555",
+      "bron_kenmerk": "CGI art. 1380 (LEGIARTI000006305965), 1388 (LEGIARTI000006311555), 1415 (LEGIARTI000051219169, versie sinds 16-02-2025), 1636 B sexies (LEGIARTI000053546607), 1639 A (LEGIARTI000045917133), 1641 (LEGIARTI000053546093, versie sinds 21-02-2026), gelezen in de Légifrance-snapshots van 01-12-2026 (docs/bronnen/legifrance/); afronding van de grondslag op de euro: BOFiP BOI-IF-TH-30 § 1 (art. 1657 CGI); afronding van grondslag, cotisaties en opslagen en het afrondingsverschil naar de frais: CGI art. 1657 1 (LEGIARTI000051219510, versie sinds 16-02-2025), BOFiP BOI-IF-TFB-30 § 1 en BOI-IF-AUT-40, gelezen op 01-12-2026",
+      "verificatiedatum": "2026-12-01",
+      "testvoorbeelden": [
+        {
+          "invoer": "revenu cadastral (grondslag taxe foncière) 2.000 euro; gemeente Les Houches, tarieven 2025: gemeente 28,72 procent, intercommunalité 2,27 procent, GEMAPI 0,216 procent, geen syndicaat, TSE of TASA",
+          "verwachte_uitkomst": "vóór afronding: taxe foncière 624,12 euro; frais de gestion 18,7236 euro; samen 642,8436 euro. Op de aanslag: cotisatie 623 euro (per collectiviteit afgerond: 574 + 45 + 4) of 624 euro (op het totaal afgerond); welke van de twee, is niet uit de tekst vast te stellen",
+          "toelichting": "Narekenbaar voorbeeld, geen officieel rekenvoorbeeld (BOFiP en service-public geven er geen met bedragen). Herkomst van elk getal: de grondslag van 2.000 euro is een gekozen invoer; de tarieven zijn de velden e12vote, e32vote en e52ggemapi van Les Houches (INSEE 74143), DGFiP-dataset Fiscalité locale des particuliers, exercice 2025, opgehaald via de API op 01-12-2026 (taux_global_tfb 31,21); 50 procent zit al in het revenu cadastral (art. 1388); 3 procent frais de gestion is 2 procent (art. 1641 I A a en g) plus 1 procent (art. 1641 II). 2.000 maal 31,206 procent is 624,12; 3 procent daarvan is 18,7236. Afronding volgens art. 1657 1 CGI: per collectiviteit 2.000 maal 28,72 procent is 574,40, afgerond 574; maal 2,27 procent is 45,40, afgerond 45; maal 0,216 procent is 4,32, afgerond 4; samen 623. Op het totaal afgerond: 624. Of de frais zelf worden afgerond en op welk bedrag ze worden berekend, zegt de tekst niet; het afrondingsverschil komt volgens art. 1657 1 laatste alinea bij de frais van de Staat.",
+          "invoer_data": {
+            "revenu_cadastral": 2000,
+            "tarief_gemeente": 0.2872,
+            "tarief_intercommunalite": 0.0227,
+            "tarief_gemapi": 0.00216,
+            "tarief_syndicaten": 0,
+            "tarief_tse": 0,
+            "tarief_tasa": 0
+          },
+          "verwachte_data": {
+            "grondslag": 2000,
+            "tarief_totaal": 0.31206,
+            "cotisatie_voor_afronding": 624.12,
+            "frais_de_gestion_voor_afronding": 18.7236,
+            "totaal_voor_afronding": 642.8436,
+            "cotisatie_per_collectiviteit_afgerond": 623,
+            "cotisatie_totaal_afgerond": 624
+          }
+        }
+      ],
+      "uitzonderingen": [
+        "Vrijstellingen en kortingen (ouderen, lage inkomens, nieuwbouw, energierenovatie) gelden alleen in bepaalde situaties, meestal het hoofdverblijf, en worden niet gemodelleerd; laat dit nagaan bij het centre des impôts fonciers.",
+        "Voor de delen van syndicats, taxes spéciales d'équipement en TASA wijst art. 1641 I B 2 naar hogere frais (3,6 procent plus 4,4 of 5,4 procent); welk percentage per deel geldt, is niet met een rekenvoorbeeld vastgesteld. Een tool die zo'n deel tegenkomt, noemt dat en verwijst naar de aanslag.",
+        "Een tarief dat na een gemeentefusie of harmonisatie tijdelijk afwijkt van het gestemde tarief (toelichting van de DGFiP bij de dataset) kan een verschil met de aanslag verklaren."
+      ]
+    },
+    {
+      "id": "r.fr.th.majoration",
+      "naam": "Opslag op de taxe d'habitation voor een tweede woning (majoration)",
+      "naam_fr": "Majoration de la taxe d'habitation sur les résidences secondaires",
+      "status": "te_verifieren",
+      "omschrijving": "In aangewezen gemeenten kan de gemeenteraad bij besluit het deel van de taxe d'habitation sur les résidences secondaires dat de gemeente toekomt, verhogen met een percentage tussen 5 en 60 procent (art. 1407 ter I eerste alinea CGI). De opslag is de grondslag, afgerond op hele euro's, maal het gemeentelijke tarief, maal het opslagpercentage (BOFiP BOI-IF-TH-70 § 100). Wettelijke grens: het gemeentelijke tarief plus het gemeentelijke tarief maal het opslagpercentage mag het plafondtarief van art. 1636 B septies niet overschrijden (art. 1407 ter I derde alinea); het toegepaste percentage is dus het gestemde percentage of, als dat lager is, (plafondtarief min gemeentelijk tarief) gedeeld door het gemeentelijke tarief (BOI-IF-TH-70 § 135). Het bedrag van de opslag wordt op de hele euro afgerond, 50 cent telt als een hele euro (art. 1657 1 CGI: \"Il en est de même du montant des majorations\"). De frais de gestion gelden voor de verhoogde cotisatie (BOI-IF-TH-70 § 110). Op verzoek wordt de opslag kwijtgescholden voor wie beroepshalve elders moet wonen, wie duurzaam in een zorginstelling verblijft en wie de woning buiten zijn wil niet als hoofdverblijf kan gebruiken (art. 1407 ter II).",
+      "gebruikt_parameters": [
+        "p.fr.th.taxe_habitation_residence_secondaire",
+        "p.fr.lokaal.tarieven_gemeenten",
+        "p.fr.lokaal.frais_de_gestion"
+      ],
+      "gebruikt_rekenregels": [],
+      "volgorde": "onderdeel van r.fr.th.residence_secondaire_berekening, na de cotisatie van de gemeente en vóór de frais de gestion",
+      "bron_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053546033",
+      "bron_kenmerk": "CGI art. 1407 ter (LEGIARTI000053546033, versie sinds 21-02-2026, toepassing vanaf de aanslagen 2027 volgens de nota; I: 5 tot 60 procent en plafond, II: kwijtschelding), gelezen in de Légifrance-snapshot van 01-12-2026; BOFiP BOI-IF-TH-70 (versie 22-12-2020) § 100, 110, 130 en 135 met rekenvoorbeeld, gelezen op 01-12-2026; afronding van het bedrag van de opslag: CGI art. 1657 1 (LEGIARTI000051219510, versie sinds 16-02-2025), gelezen op 01-12-2026",
+      "verificatiedatum": "2026-12-01",
+      "testvoorbeelden": [
+        {
+          "invoer": "BOFiP-voorbeeld: gemeente stemt in jaar N een opslag van 30 procent; plafondtarief N+1 55 procent, gemeentelijk tarief N+1 40 procent",
+          "verwachte_uitkomst": "maximaal opslagpercentage 37,5 procent (55/40 = 1,375); de gestemde 30 procent geldt",
+          "toelichting": "Officieel rekenvoorbeeld BOFiP BOI-IF-TH-70 § 135 (eerste stap).",
+          "invoer_data": {
+            "gestemd_percentage": 0.3,
+            "plafondtarief": 0.55,
+            "tarief_gemeente": 0.4
+          },
+          "verwachte_data": {
+            "maximaal_percentage": 0.375,
+            "toegepast_percentage": 0.3
+          }
+        },
+        {
+          "invoer": "BOFiP-voorbeeld, jaar N+5: plafondtarief 50 procent, gemeentelijk tarief 43 procent, gestemde opslag 30 procent",
+          "verwachte_uitkomst": "maximaal opslagpercentage 16,3 procent; dat geldt in plaats van 30 procent",
+          "toelichting": "Officieel rekenvoorbeeld BOFiP BOI-IF-TH-70 § 135 (tweede stap): (50 min 43) gedeeld door 43 is 0,1628, door BOFiP weergegeven als 16,3 procent.",
+          "invoer_data": {
+            "gestemd_percentage": 0.3,
+            "plafondtarief": 0.5,
+            "tarief_gemeente": 0.43
+          },
+          "verwachte_data": {
+            "maximaal_percentage": 0.163,
+            "toegepast_percentage": 0.163
+          }
+        },
+        {
+          "invoer": "valeur locative 4.000 euro; gemeente Les Houches, gemeentelijk tarief taxe d'habitation 2025 15,34 procent, opslag 60 procent",
+          "verwachte_uitkomst": "opslag 368 euro (368,16 euro vóór afronding)",
+          "toelichting": "Narekenbaar voorbeeld. Herkomst: valeur locative gekozen invoer; tarief en percentage de velden h12vote en thsurtaxrstau van Les Houches (INSEE 74143), DGFiP-dataset Fiscalité locale des particuliers, exercice 2025, opgehaald via de API op 01-12-2026. 4.000 maal 15,34 procent is 613,60 (de assiette van de opslag, BOI-IF-TH-70 § 100); 60 procent daarvan is 368,16, op de hele euro afgerond 368 (art. 1657 1 CGI). Ook als eerst de gemeentelijke cotisatie wordt afgerond (614) is de uitkomst 368 (368,40). Het plafondtarief van de gemeente staat niet in de dataset; aangenomen is dat 60 procent onder het plafond blijft.",
+          "invoer_data": {
+            "valeur_locative": 4000,
+            "tarief_gemeente": 0.1534,
+            "opslagpercentage": 0.6
+          },
+          "verwachte_data": {
+            "cotisatie_gemeente_voor_afronding": 613.6,
+            "majoration_voor_afronding": 368.16,
+            "majoration": 368
+          }
+        }
+      ],
+      "uitzonderingen": [
+        "De kwijtschelding (art. 1407 ter II) gaat op verzoek bij het centre des impôts; een tool rekent haar niet uit maar noemt haar.",
+        "Het plafondtarief van art. 1636 B septies per gemeente staat niet in de DGFiP-dataset; een tool kan de begrenzing daarom niet zelf toetsen."
+      ]
+    },
+    {
+      "id": "r.fr.th.residence_secondaire_berekening",
+      "naam": "Berekening van de taxe d'habitation op een tweede woning",
+      "naam_fr": "Calcul de la taxe d'habitation sur les résidences secondaires",
+      "status": "te_verifieren",
+      "omschrijving": "De taxe d'habitation sur les résidences secondaires wordt berekend op de valeur locative van de woning en haar bijgebouwen, zoals garages, tuinen en parken (art. 1409 CGI). Anders dan bij de taxe foncière gaat er geen 50 procent af: de grondslag is de volle valeur locative cadastrale, afgerond op hele euro's (BOFiP BOI-IF-TH-30 § 1). Er gaat geen abattement van de grondslag af: art. 1409 noemt geen aftrek, en art. 1411, dat de abattements regelde, is ingetrokken door art. 16 van de loi de finances pour 2020 (Légifrance bij dat artikel: \"A abrogé les dispositions suivantes\", met onder het CGI \"Art. 1411, Art. 1413 bis\"). De aanslag is die grondslag maal de som van de tarieven die gemeente en intercommunalité stemmen (art. 1636 B sexies), plus waar van toepassing syndicats, taxes spéciales d'équipement en GEMAPI; daarbij komt de majoration als de gemeente die heft (r.fr.th.majoration) en daarover frais de gestion van 3 procent (art. 1641 I A c en II). Of de woning onder de belasting valt, volgt uit d.fr.th.residence_secondaire. Afronding (art. 1657 1 CGI): de grondslag wordt op de hele euro afgerond, 50 cent telt als een hele euro; de cotisaties en het bedrag van opslagen, verminderingen en ontheffingen worden op dezelfde manier afgerond; het verschil dat door de afronding van tarieven en cotisaties ontstaat, komt ten laste of ten gunste van wat de Staat als frais ontvangt. Niet uit de tekst vast te stellen: of de cotisatie per collectiviteit (gemeente, intercommunalité, GEMAPI) of op het totaal wordt afgerond, en of het bedrag van de frais de gestion zelf op de hele euro wordt afgerond; art. 1657, BOI-IF-TFB-30 § 1, BOI-IF-TH-30 § 1 en BOI-IF-AUT-40 zeggen dat niet. Het testvoorbeeld geeft daarom frais en totaal vóór afronding; het bedrag op de aanslag kan er enkele euro's van afwijken.",
+      "gebruikt_parameters": [
+        "p.fr.th.taxe_habitation_residence_secondaire",
+        "p.fr.lokaal.frais_de_gestion",
+        "p.fr.lokaal.tarieven_gemeenten",
+        "p.fr.tf.revalorisation_valeurs_locatives"
+      ],
+      "gebruikt_rekenregels": [
+        "r.fr.th.majoration"
+      ],
+      "volgorde": "na d.fr.th.residence_secondaire (is de woning belastbaar); de majoration wordt opgeteld vóór de frais de gestion",
+      "bron_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051219178",
+      "bron_kenmerk": "CGI art. 1407 (LEGIARTI000053544986), 1409 (LEGIARTI000051219178, versie sinds 16-02-2025), 1415 (LEGIARTI000051219169), 1636 B sexies (LEGIARTI000053546607), 1641 (LEGIARTI000053546093), gelezen in de Légifrance-snapshots van 01-12-2026; intrekking van art. 1411: loi n° 2019-1479 de finances pour 2020, art. 16 (LEGIARTI000053547407, geconsolideerde versie sinds 21-02-2026), en art. 1409 in de versie van 2018 tot 2023 (LEGIARTI000036364495), gelezen in de Légifrance-snapshots van 01-12-2026; afronding: BOFiP BOI-IF-TH-30 § 1; service-public F42 (vérifié 24-08-2026); afronding: CGI art. 1657 1 (LEGIARTI000051219510, versie sinds 16-02-2025), BOFiP BOI-IF-TH-30 § 1, BOI-IF-TH-70 § 100 en BOI-IF-AUT-40, gelezen op 01-12-2026",
+      "verificatiedatum": "2026-12-01",
+      "testvoorbeelden": [
+        {
+          "invoer": "valeur locative 4.000 euro; gemeente Les Houches, tarieven taxe d'habitation 2025: gemeente 15,34 procent, intercommunalité 7,04 procent, GEMAPI 0,358 procent; opslag 60 procent",
+          "verwachte_uitkomst": "taxe d'habitation 910 euro (909,52 vóór afronding); majoration 368 euro (368,16 vóór afronding); vóór afronding frais de gestion 38,3304 euro en samen 1.316,0104 euro. Op de aanslag frais 38,34 euro als ze over de afgeronde bedragen (1.278 euro) worden berekend, en hun afronding is niet uit de tekst vast te stellen",
+          "toelichting": "Narekenbaar voorbeeld, geen officieel rekenvoorbeeld (service-public F42 zegt zelf dat een eigen raming niet mogelijk is omdat de valeur locative per woning niet bekend is). Herkomst: valeur locative gekozen invoer (bij een woning zonder afwijkende bijgebouwen het dubbele van het revenu cadastral in de andere voorbeelden); tarieven de velden h12vote, h32vote en h52ggemapi en het percentage thsurtaxrstau van Les Houches (INSEE 74143), DGFiP-dataset Fiscalité locale des particuliers, exercice 2025, opgehaald via de API op 01-12-2026 (taux_global_th 22,74); 3 procent frais is 2 procent (art. 1641 I A c en g) plus 1 procent (art. 1641 II). 4.000 maal 22,738 procent is 909,52; majoration 368,16 (r.fr.th.majoration); 3 procent van 1.277,68 is 38,3304. Afronding volgens art. 1657 1 CGI: per collectiviteit 613,60, 281,60 en 14,32, afgerond 614 + 282 + 14 = 910; op het totaal 909,52, afgerond 910; beide lezingen geven 910. De majoration van 368,16 wordt 368 (ook 614 maal 60 procent, 368,40, wordt 368). Of de frais op de afgeronde of de onafgeronde bedragen worden berekend en of ze zelf worden afgerond, zegt de tekst niet; daarom staan frais en totaal vóór afronding.",
+          "invoer_data": {
+            "valeur_locative": 4000,
+            "tarief_gemeente": 0.1534,
+            "tarief_intercommunalite": 0.0704,
+            "tarief_gemapi": 0.00358,
+            "tarief_syndicaten": 0,
+            "tarief_tse": 0,
+            "opslagpercentage": 0.6,
+            "hoofdverblijf": false
+          },
+          "verwachte_data": {
+            "grondslag": 4000,
+            "tarief_totaal": 0.22738,
+            "cotisatie_voor_afronding": 909.52,
+            "cotisatie": 910,
+            "majoration_voor_afronding": 368.16,
+            "majoration": 368,
+            "frais_de_gestion_voor_afronding": 38.3304,
+            "totaal_voor_afronding": 1316.0104
+          }
+        }
+      ],
+      "uitzonderingen": [
+        "Het hoofdverblijf valt niet onder deze belasting (art. 1407 I); dan is de uitkomst nul.",
+        "Vrijstellingen die een gemeente kan instellen (onder meer voor meublés de tourisme en chambres d'hôtes, service-public F42) worden niet gemodelleerd.",
+        "Voor de delen van syndicats en taxes spéciales d'équipement wijst art. 1641 I B 2 naar hogere frais; niet met een rekenvoorbeeld vastgesteld."
+      ]
+    }
+  ],
+  "duidingsregels": [
+    {
+      "id": "d.fr.th.residence_secondaire",
+      "naam": "Wanneer telt een woning als tweede woning voor de taxe d'habitation",
+      "status": "te_verifieren",
+      "vraag": "Moet voor deze woning taxe d'habitation sur les résidences secondaires worden betaald, en door wie?",
+      "uitkomsten": [
+        {
+          "uitkomst": "Gemeubileerde woning die op 1 januari niet het hoofdverblijf is",
+          "gevolg": "Belastbaar als tweede woning: elke gemeubileerde woning die voor bewoning bestemd is en niet als hoofdverblijf dient, ook als hij ook onder de cotisation foncière des entreprises valt (art. 1407 I). Bijgebouwen zoals een garage of parkeerplaats horen erbij (art. 1409; service-public F42). Peildatum is de toestand op 1 januari van het belastingjaar, voor het hele jaar (art. 1415). Een verkoop of verhuizing later in het jaar verandert de aanslag van dat jaar niet.",
+          "leidt_naar": "r.fr.th.residence_secondaire_berekening"
+        },
+        {
+          "uitkomst": "De woning is op 1 januari het hoofdverblijf",
+          "gevolg": "Geen taxe d'habitation: de belasting geldt alleen voor woningen die niet als hoofdverblijf dienen (art. 1407 I). De taxe foncière blijft verschuldigd.",
+          "leidt_naar": null
+        },
+        {
+          "uitkomst": "De woning is op 1 januari niet gemeubileerd",
+          "gevolg": "Geen taxe d'habitation sur les résidences secondaires, want die geldt alleen voor gemeubileerde woningen (art. 1407 I); service-public F42 eist een meubilering die bewoning mogelijk maakt. Wel kan een belasting op leegstand gelden (taxe sur les logements vacants of taxe d'habitation sur les logements vacants); dat is een eigen regeling die hier niet wordt beoordeeld.",
+          "leidt_naar": null
+        },
+        {
+          "uitkomst": "Uitsluitend beroepsmatig gebruik",
+          "gevolg": "Niet belastbaar als tweede woning (art. 1407 I tweede alinea).",
+          "leidt_naar": null
+        },
+        {
+          "uitkomst": "Wie betaalt",
+          "gevolg": "De aanslag komt op naam van wie op 1 januari, op welke grond ook, over de woning beschikt of het genot ervan heeft (art. 1408 I): de eigenaar die de woning zelf kan gebruiken, maar ook een huurder met een jaarhuur of iemand die er om niet woont (service-public F42). Bij timesharing betaalt de société d'attribution (art. 1408 I derde alinea).",
+          "leidt_naar": null
+        }
+      ],
+      "omschrijving": null,
+      "bron_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053544986",
+      "bron_kenmerk": "CGI art. 1407 (LEGIARTI000053544986, versie sinds 21-02-2026), 1408 (LEGIARTI000053546472, versie sinds 21-02-2026, toepassing vanaf de aanslagen 2027 volgens de nota), 1409 (LEGIARTI000051219178), 1415 (LEGIARTI000051219169), gelezen in de Légifrance-snapshots van 01-12-2026; service-public.gouv.fr F42 (vérifié 24-08-2026), gelezen op 01-12-2026; art. 1414 B (LEGIARTI000051219574, versie sinds 16-02-2025) en de vorige versie van art. 1408 (LEGIARTI000051219592, in werking van 16-02-2025 tot 21-02-2026, geldt voor de aanslagen 2026), gelezen in de Légifrance-snapshots van 01-12-2026",
+      "verificatiedatum": "2026-12-01",
+      "uitzonderingen": [
+        "Een gemeubileerde woning die uitsluitend en het hele jaar voor verhuur is ingericht en gereserveerd, valt volgens service-public F42 niet onder de aanslag van de verhuurder; of dat voor een gîte geldt, hangt af van de feiten. Laat dit beoordelen door het centre des impôts fonciers of een belastingadviseur.",
+        "Uitgesloten zijn onder meer opvanglocaties voor mensen in moeilijkheden, internaten, studentenhuisvesting van een CROUS en woningen in de zin van art. L. 324-6 code du tourisme (art. 1407 II); de precieze afbakening hoort bij een professional.",
+        "Wie het genot van zijn vroegere hoofdverblijf houdt en duurzaam verblijft in een instelling of dienst van art. L. 312-1 I 6° code de l'action sociale et des familles, of in een instelling voor langdurige zorg met verblijf (art. L. 6143-5 code de la santé publique), is voor die woning vrijgesteld van de taxe d'habitation sur les résidences secondaires, vanaf het jaar na het jaar van de opname (art. 1414 B I CGI; service-public F42 noemt Ehpad, maison de retraite en centre de soins de longue durée). Een tool noemt de vrijstelling en rekent haar niet uit; of de instelling eronder valt en of de vrijstelling blijft als anderen de woning gebruiken, beoordeelt het centre des impôts.",
+        "Gemeenten kunnen meublés de tourisme en chambres d'hôtes vrijstellen (service-public F42, vanaf de aanslagen 2027 ruimer); dat volgt uit een gemeentebesluit en wordt hier niet beoordeeld.",
+        "Bezit via een SCI of andere vennootschap: buiten deze regel; notaris of expert-comptable."
+      ]
+    }
+  ]
 }

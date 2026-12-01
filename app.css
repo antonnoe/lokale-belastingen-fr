@@ -17,7 +17,6 @@ b{font-weight:700;color:var(--ink)}
 .tool{max-width:1100px;margin:0 auto;border:1px solid var(--m35);border-radius:16px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.05);background:#fff}
 .tool-kop{background:var(--m);color:#fff;padding:16px 20px}
 .tool-kop h1{color:#fff;margin:0;font-size:20px}
-.kop-sub{margin:2px 0 0;font:600 16px/1.4 Mulish}
 .tool-binnen{display:block}
 .invoer{padding:20px 16px;background:#fcfaf8;border-bottom:1px solid var(--lijn)}
 .uitkomst{padding:20px 16px;min-width:0}
@@ -120,3 +119,26 @@ body.module .invoer,body.module .uitkomst{padding-left:12px;padding-right:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .blok .reeks{padding-left:0}
 .blok li a,.stempel a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Korte teksten op de telefoon (mock-up 390), lange op een breed scherm */
+.kort{display:none}
+.wijzig{position:absolute;right:4px;top:4px;min-height:44px;min-width:60px;padding:0 12px;border:0;background:none;font:700 16px Mulish;color:var(--m);text-decoration:underline;cursor:pointer}
+.wijzig[hidden]{display:none}
+.veld.met-wijzig{padding-right:76px}
+.tekstlink{font:700 16px/1.4 Mulish;color:var(--m);text-decoration:underline;background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-align:left}
+.links{margin:6px 0 0}
+.dossier-status{flex:1 1 100%}
+.dossier-status:empty{display:none}
+.dossier-status .btn{width:100%}
+.dossier-status .hulp{margin:6px 0 0}
+.knoppen .dossier-status,.knoppen > .btn:first-child{flex:1 1 100%}
+.niet-kort,.niet-meer{display:none}
+@media (max-width:759px){
+  .kort{display:inline}
+  .lang{display:none}
+  .niet-kort{display:block;margin:0}
+  .niet-meer{display:inline-flex;align-items:center;padding:0 4px}
+  .niet-lijst:not(.open) li:not(.sit){display:none}
+  .niet-lijst:not(.open){margin-top:6px}
+  .niet-lijst.open{margin-top:6px}
+}

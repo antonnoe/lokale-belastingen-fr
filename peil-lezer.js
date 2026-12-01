@@ -4,12 +4,14 @@
 
 const vast = (x) => x && x.status === 'vastgesteld';
 
-/** Zoekt in de waarde van p.fr.lokaal.frais_de_gestion het percentage per belasting. */
+/* Zoekt in de waarde van p.fr.lokaal.frais_de_gestion de fractie per belasting.
+ * Peil levert een fractie (0.03 is 3 procent); die wordt zo doorgegeven, niet nog eens gedeeld.
+ * De majoration valt onder de sleutel van de taxe d'habitation (BOI-IF-TH-70 § 110) en krijgt
+ * dus geen eigen sleutel. Een waarde van 1 of meer is geen fractie en wordt niet gebruikt. */
 const ALIAS = {
   tf: ['tf', 'tfb', 'taxe_fonciere', 'taxe_fonciere_bati', 'foncier_bati', 'fonciere'],
   teom: ['teom', 'ordures_menageres', 'huisvuil'],
-  th: ['th', 'taxe_habitation', 'taxe_habitation_residence_secondaire', 'habitation'],
-  majoratie: ['majoratie', 'majoration', 'opslag'],
+  th: ['th', 'taxe_habitation', 'taxe_habitation_residence_secondaire', 'taxe_habitation_residences_secondaires', 'habitation'],
 };
 export function fraisUitWaarde(w) {
   if (!w || typeof w !== 'object') return null;
@@ -17,11 +19,19 @@ export function fraisUitWaarde(w) {
   for (const [sleutel, namen] of Object.entries(ALIAS)) {
     for (const n of namen) {
       const v = w[n];
-      const getal = typeof v === 'number' ? v : v && typeof v === 'object' ? (v.procent ?? v.percentage ?? v.tarief ?? null) : null;
-      if (typeof getal === 'number' && Number.isFinite(getal)) { uit[sleutel] = getal; break; }
+      const getal = typeof v === 'number' ? v : v && typeof v === 'object' ? (v.fractie ?? v.waarde ?? null) : null;
+      if (typeof getal === 'number' && Number.isFinite(getal) && getal > 0 && getal < 1) { uit[sleutel] = getal; break; }
     }
   }
   return Object.keys(uit).length ? uit : null;
+}
+
+/** Het getal vóór het procentteken in een tekst als "50 % van de valeur locative", als fractie. */
+export function fractieUitTekst(t) {
+  const m = /(\d+(?:[.,]\d+)?)\s*(?:%|procent)/.exec(String(t || ''));
+  if (!m) return null;
+  const n = Number(m[1].replace(',', '.'));
+  return Number.isFinite(n) && n > 0 && n <= 100 ? n / 100 : null;
 }
 
 export function leesPeil(waarden) {
@@ -39,8 +49,18 @@ export function leesPeil(waarden) {
     bron_url: rev.bron_url,
   } : null;
 
+  // Bezwaartermijn: alleen het deel voor de lokale directe belastingen (taxe foncière, taxe d'habitation).
+  // De weergave in Peil noemt ook de inkomstenbelasting; die hoort hier niet.
   const bez = param.get('p.fr.lpf.bezwaartermijn');
-  const bezwaar = vast(bez) ? { weergave: bez.waarde_weergave, bron_url: bez.bron_url } : null;
+  const bw = vast(bez) && bez.waarde && typeof bez.waarde === 'object' ? bez.waarde : null;
+  const bezwaar = bw && Number.isInteger(bw.lokale_directe_belastingen_jaren_na_inning) && bw.einddatum ? {
+    weergave: `uiterlijk ${bw.einddatum} van ${bw.lokale_directe_belastingen_jaren_na_inning === 1 ? 'het jaar' : `het ${bw.lokale_directe_belastingen_jaren_na_inning}e jaar`} na de inning`,
+    bron_url: bez.bron_url,
+  } : null;
+
+  // Factor tussen revenu cadastral en valeur locative: de grondslag van de taxe foncière (art. 1388).
+  const tfp = param.get('p.fr.tf.taxe_fonciere');
+  const factor = vast(tfp) && tfp.waarde && typeof tfp.waarde === 'object' ? fractieUitTekst(tfp.waarde.grondslag) : null;
 
   const fr = param.get('p.fr.lokaal.frais_de_gestion');
   const frais = vast(fr) ? fraisUitWaarde(fr.waarde) : null;
@@ -54,6 +74,8 @@ export function leesPeil(waarden) {
     bezwaar,
     frais,
     fraisParam,
+    factor,
+    factorPercentage: factor === null ? null : Math.round(factor * 1000) / 10,
     regel: (id) => regels.get(id) || null,
     regelVast: regelOk,
     alleRegelsVast: ['r.fr.tf.berekening', 'r.fr.teom.berekening', 'r.fr.th.residence_secondaire_berekening', 'r.fr.th.majoration'].every(regelOk),

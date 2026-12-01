@@ -18,8 +18,18 @@ export function standKort(stand) {
 }
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Compacte stempelknop, zelfde opmaak als in Vastgoedtransactie: één link naar de toolkaart. */
-export function stempelHtml(stand) {
-  const aria = `Gerekend met Peil, stand ${standNl(stand)}, bekijk wat er gecontroleerd is`;
-  return `<a class="peil-stempel" href="${PEIL_KAART_URL}" target="_blank" rel="noopener" aria-label="${esc(aria)}"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18.5" fill="#fff" stroke="#800000" stroke-width="1.6"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#800000" stroke-width="1"/><path d="M13.5 20.5 L18 25 L26.5 15.5" fill="none" stroke="#800000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="peil-stempel__tk" aria-hidden="true"><span class="peil-stempel__t1">Gerekend met Peil</span><span class="peil-stempel__t2">stand ${esc(standKort(stand))}<span class="peil-pijl" aria-hidden="true">&#8599;</span></span></span></a>`;
+// Vaste vlag: de toolkaart op communitiesabroad.com bestaat nog niet (HTTP 404 bij het bouwen, 01-12-2026).
+// Zolang dit false is, toont de tool het stempel zonder link. Zet op true zodra de kaart 200 geeft.
+export const KAART_BESTAAT = false;
+
+/** Compacte stempel, zelfde opmaak als in Vastgoedtransactie; met link naar de toolkaart zodra die bestaat. */
+export function stempelHtml(stand, versie) {
+  const wat = `versie ${versie || 'onbekend'}, stand ${standKort(stand)}`;
+  const aria = `Gerekend met Peil, ${versie ? 'versie ' + versie + ', ' : ''}stand ${standNl(stand)}` + (KAART_BESTAAT ? ', bekijk wat er gecontroleerd is' : '');
+  const open = KAART_BESTAAT
+    ? `<a class="peil-stempel" href="${PEIL_KAART_URL}" target="_blank" rel="noopener" aria-label="${esc(aria)}">`
+    : `<span class="peil-stempel" role="img" aria-label="${esc(aria)}">`;
+  const dicht = KAART_BESTAAT ? '</a>' : '</span>';
+  const pijl = KAART_BESTAAT ? '<span class="peil-pijl" aria-hidden="true">&#8599;</span>' : '';
+  return `${open}<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18.5" fill="#fff" stroke="#800000" stroke-width="1.6"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#800000" stroke-width="1"/><path d="M13.5 20.5 L18 25 L26.5 15.5" fill="none" stroke="#800000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="peil-stempel__tk" aria-hidden="true"><span class="peil-stempel__t1">Gerekend met Peil</span><span class="peil-stempel__t2">${esc(wat)}${pijl}</span></span>${dicht}`;
 }
