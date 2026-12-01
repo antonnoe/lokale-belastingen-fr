@@ -1,0 +1,13 @@
+{
+  "name": "lokale-belastingen-fr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Rekentool lokale belastingen op een woning in Frankrijk (taxe foncière, TEOM, taxe d'habitation)",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node test/kern.test.mjs && node test/data.test.mjs && node test/peil.test.mjs",
+    "tarieven": "node scripts/haal-tarieven-op.mjs",
+    "sync-peil": "node scripts/sync-peil.mjs ../peil-nl-fr/data"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "bron": "DGFiP, Fiscalité locale des particuliers",
+  "bron_url": "https://data.economie.gouv.fr/explore/dataset/fiscalite-locale-des-particuliers/",
+  "licentie": "Licence Ouverte 2.0 (Etalab)",
+  "nieuwste_jaar": 2025,
+  "jaren": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "velden": [
+    "tfb",
+    "tfnb",
+    "teom",
+    "th",
+    "th_gemeente",
+    "majoratie"
+  ],
+  "eenheid": "procent",
+  "aantal_gemeenten": 34874,
+  "aantal_per_jaar": {
+    "2021": 34963,
+    "2022": 34953,
+    "2023": 34944,
+    "2024": 34934,
+    "2025": 34874
+  },
+  "aantal_met_teom": 24404,
+  "aantal_met_opslag": 1628,
+  "aantal_departementen": 101,
+  "postcodes_bron": "geo.api.gouv.fr (alleen bij het ophalen)",
+  "opgehaald_op": "2026-12-01",
+  "sha256": "6f7595db5553d0e59b563f72a5e67dafc0de1ecf44f2c72ff79698126a6351a5"
+}

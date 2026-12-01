@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wat kost mijn huis aan lokale belasting? Taxe foncière en taxe d'habitation uitgerekend</title>
+<meta name="description" content="Reken met één getal van uw aanslag uit wat u per jaar betaalt aan taxe foncière, huisvuilbelasting (TEOM) en taxe d'habitation op een tweede woning in Frankrijk.">
+<link rel="canonical" href="https://lokale-belastingen-fr.vercel.app/">
+<link rel="preload" href="fonts/mulish-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%23800000%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="tool" id="tool" aria-labelledby="tool-titel">
+  <header class="tool-kop" id="tool-kop">
+    <h1 id="tool-titel">Wat kost mijn huis aan lokale belasting?</h1>
+    <p class="kop-sub">Rekentool · draait op Peil</p>
+  </header>
+
+  <div class="tool-binnen">
+    <form class="invoer" id="invoer" novalidate autocomplete="off">
+      <div class="stap">
+        <label class="t" for="gemeente"><span class="stap-n" aria-hidden="true">1</span>Gemeente</label>
+        <p class="hulp" id="gemeente-hulp">Postcode of naam van de plaats waar het huis staat.</p>
+        <div class="zoek">
+          <input id="gemeente" class="veld" type="text" inputmode="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gemeente-lijst" aria-describedby="gemeente-hulp" placeholder="bijvoorbeeld 64250 of Espelette" autocapitalize="off" spellcheck="false">
+          <ul id="gemeente-lijst" class="zoeklijst" role="listbox" hidden></ul>
+        </div>
+        <p class="gevonden" id="gemeente-status" role="status"></p>
+      </div>
+
+      <div class="stap">
+        <label class="t" for="rc"><span class="stap-n" aria-hidden="true">2</span>Revenu cadastral van uw aanslag</label>
+        <p class="hulp" id="rc-hulp">Staat op uw aanslag <b>taxe foncière</b>, in de kolom <b>Base</b>. Dit is de helft van de cadastrale huurwaarde (valeur locative).</p>
+        <div class="veld-rij"><span class="euro" aria-hidden="true">€</span><input id="rc" class="veld" type="text" inputmode="numeric" aria-describedby="rc-hulp rc-melding" placeholder="bijvoorbeeld 2.000"></div>
+        <p class="melding" id="rc-melding" role="status"></p>
+        <details class="plaatje" id="plaatje">
+          <summary>Waar staat dit op de aanslag?</summary>
+          <figure class="aanslagje">
+            <div class="aanslag-lijn aanslag-kop">AVIS D'IMPÔT TAXES FONCIÈRES · Propriétés bâties</div>
+            <div class="aanslag-lijn">Commune · <span class="omcirkeld">Base</span> · Taux · Cotisation</div>
+            <div class="aanslag-lijn">Commune · <span class="omcirkeld">2 000</span> · 28,15 % · 563</div>
+            <figcaption>Voorbeeld met verzonnen getallen. Het getal in de kolom Base is wat u hierboven invult.</figcaption>
+          </figure>
+        </details>
+        <button type="button" class="klap" id="vl-knop" aria-expanded="false" aria-controls="vl-blok">Ik heb alleen mijn aanslag taxe d'habitation</button>
+        <div id="vl-blok" hidden>
+          <label class="t klein" for="vl">Valeur locative van de aanslag taxe d'habitation</label>
+          <p class="hulp" id="vl-hulp">Regel <b>valeur locative brute</b>. Vult u alleen dit in, dan rekent de tool het revenu cadastral uit (de helft) en zegt dat erbij.</p>
+          <div class="veld-rij"><span class="euro" aria-hidden="true">€</span><input id="vl" class="veld" type="text" inputmode="numeric" aria-describedby="vl-hulp"></div>
+          <p class="melding" id="vl-melding" role="status"></p>
+        </div>
+      </div>
+
+      <fieldset class="stap">
+        <legend class="t"><span class="stap-n" aria-hidden="true">3</span>Hoe gebruikt u het huis op 1 januari?</legend>
+        <div class="keuzes">
+          <label class="keuze"><input type="radio" name="situatie" value="tweede" checked><span class="rondje" aria-hidden="true"></span>Tweede woning, gemeubileerd</label>
+          <label class="keuze"><input type="radio" name="situatie" value="hoofdverblijf"><span class="rondje" aria-hidden="true"></span>Mijn hoofdverblijf, ik woon in Frankrijk</label>
+          <label class="keuze"><input type="radio" name="situatie" value="leeg"><span class="rondje" aria-hidden="true"></span>Leeg en niet gemeubileerd</label>
+        </div>
+        <label class="vink"><input type="checkbox" id="verhuur"><span class="vakje" aria-hidden="true"></span>Ik verhuur het huis ook (gîte, seizoen)</label>
+      </fieldset>
+
+      <div class="stap" id="aanslag-stap">
+        <button type="button" class="klap" id="aanslag-knop" aria-expanded="false" aria-controls="aanslag-blok">Vergelijk met het totaal op uw aanslag</button>
+        <div id="aanslag-blok" hidden>
+          <label class="t klein" for="aanslag">Totaal van uw aanslag (alle belastingen samen, per jaar)</label>
+          <div class="veld-rij"><span class="euro" aria-hidden="true">€</span><input id="aanslag" class="veld" type="text" inputmode="numeric"></div>
+        </div>
+      </div>
+
+      <button type="button" class="wis" id="wis">Wis mijn invoer op dit toestel</button>
+    </form>
+
+    <section class="uitkomst" id="uitkomst" aria-live="polite" aria-label="Uitkomst"></section>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

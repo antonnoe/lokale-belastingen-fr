@@ -1,0 +1,46 @@
+name: Tarieven bijwerken
+# Eén keer per jaar (de DGFiP publiceert het nieuwe jaar ruim na het belastingjaar) en handmatig.
+# Het script schrijft alleen bij geldige data; daarna draaien de tests, en alleen bij groen volgt een commit naar main.
+on:
+  schedule:
+    - cron: "17 6 5 * *"   # de 5e van elke maand; het script doet niets als er geen nieuwer jaar is
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bijwerken:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Is er een nieuwer jaar?
+        id: nieuw
+        run: |
+          node --input-type=module -e "
+          import { nieuwsteJaar } from './scripts/haal-tarieven-op.mjs';
+          import { readFileSync, appendFileSync } from 'node:fs';
+          const nu = JSON.parse(readFileSync('tarieven/meta.json','utf8')).nieuwste_jaar;
+          const bron = await nieuwsteJaar();
+          console.log('In de repo:', nu, 'bij de bron:', bron);
+          appendFileSync(process.env.GITHUB_OUTPUT, 'nieuwer=' + (bron > nu || process.env.FORCE === '1') + '\n');
+          "
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+      - name: Tarieven ophalen en controleren
+        if: steps.nieuw.outputs.nieuwer == 'true'
+        run: node scripts/haal-tarieven-op.mjs
+      - name: Tests
+        if: steps.nieuw.outputs.nieuwer == 'true'
+        run: npm test
+      - name: Commit alleen bij groen
+        if: steps.nieuw.outputs.nieuwer == 'true'
+        run: |
+          git config user.name "tarieven-bot"
+          git config user.email "tarieven-bot@users.noreply.github.com"
+          git add tarieven
+          git diff --cached --quiet && { echo "Geen wijziging"; exit 0; }
+          git commit -m "Tarieven lokale belastingen bijgewerkt (DGFiP, Licence Ouverte 2.0)"
+          git pull --rebase origin main
+          git push origin main
