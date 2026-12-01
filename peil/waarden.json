@@ -1,5 +1,5 @@
 {
-  "peilVersie": "1.18.13",
+  "peilVersie": "1.18.14",
   "stand": "2026-12-01",
   "toelichting": "Kopie van de waarden en regels uit Peil, het parameterregister van Communities Abroad, voor zover deze tool ze gebruikt. Bijwerken met scripts/sync-peil.mjs; test/peil.test.mjs bewaakt dat de tool ermee overeenkomt.",
   "parameters": [

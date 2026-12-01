@@ -43,8 +43,12 @@ const dir = arg && arg.endsWith('.json') ? dirname(arg) : arg;
 if (!dir) { console.error('Gebruik: node scripts/sync-peil.mjs <peil-nl-fr/data>'); process.exit(1); }
 const lees = (f) => JSON.parse(readFileSync(join(dir, f), 'utf8'));
 const reg = lees('register.json');
-const rek = lees('rekenregels.json');
-const dui = lees('duidingsregels.json');
+// Een tijdelijke kopie van de signaalroute (droge simulatie) bevat alleen register.json: de regels uit de
+// bestaande kopie blijven dan staan, in plaats van dat het script faalt.
+const bestaand = (() => { try { return JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'peil', 'waarden.json'), 'utf8')); } catch { return {}; } })();
+const probeer = (f) => { try { return lees(f); } catch (e) { if (e.code === 'ENOENT') return null; throw e; } };
+const rek = probeer('rekenregels.json');
+const dui = probeer('duidingsregels.json');
 
 const parameters = reg.parameters.filter((p) => PARAMETERS.includes(p.id) || eigen(p)).map((p) => ({
   id: p.id, naam: p.naam_nl, naam_fr: p.naam_fr, waarde: p.waarde, waarde_weergave: p.waarde_weergave, eenheid: p.eenheid,
@@ -52,13 +56,13 @@ const parameters = reg.parameters.filter((p) => PARAMETERS.includes(p.id) || eig
   verificatiedatum: p.verificatiedatum ?? null, aangekondigde_wijziging: p.aangekondigde_wijziging ?? null,
   testvoorbeelden: p.testvoorbeelden ?? null,
 })).sort((a, b) => a.id.localeCompare(b.id));
-const rekenregels = rek.rekenregels.filter((r) => REKENREGELS.includes(r.id) || eigen(r)).map((r) => ({
+const rekenregels = !rek ? (bestaand.rekenregels || []) : rek.rekenregels.filter((r) => REKENREGELS.includes(r.id) || eigen(r)).map((r) => ({
   id: r.id, naam: r.naam_nl, naam_fr: r.naam_fr, status: r.status, omschrijving: r.omschrijving,
   gebruikt_parameters: r.gebruikt_parameters ?? [], gebruikt_rekenregels: r.gebruikt_rekenregels ?? [], volgorde: r.volgorde ?? null,
   bron_url: r.bron_url ?? null, bron_kenmerk: r.bron_kenmerk ?? null, verificatiedatum: r.verificatiedatum ?? null,
   testvoorbeelden: r.testvoorbeelden ?? [], uitzonderingen: r.uitzonderingen ?? [],
 })).sort((a, b) => a.id.localeCompare(b.id));
-const duidingsregels = dui.duidingsregels.filter((d) => DUIDINGSREGELS.includes(d.id) || eigen(d)).map((d) => ({
+const duidingsregels = !dui ? (bestaand.duidingsregels || []) : dui.duidingsregels.filter((d) => DUIDINGSREGELS.includes(d.id) || eigen(d)).map((d) => ({
   id: d.id, naam: d.naam_nl, status: d.status, vraag: d.vraag ?? null, uitkomsten: d.uitkomsten ?? [], omschrijving: d.omschrijving ?? null,
   bron_url: d.bron_url ?? null, bron_kenmerk: d.bron_kenmerk ?? null, verificatiedatum: d.verificatiedatum ?? null,
   uitzonderingen: d.uitzonderingen ?? [],
