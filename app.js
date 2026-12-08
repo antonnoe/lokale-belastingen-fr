@@ -10,6 +10,8 @@ const DOSSIER_API = 'https://www.dossierfrankrijk.nl/api/pending';
 const DOSSIER_IMPORT = 'https://dossierfrankrijk.nl/importeer?id=';
 const DOSSIER_NIEUW = 'https://dossierfrankrijk.nl/nieuw?';
 const KALENDER_URL = 'https://infofrankrijk.com/fiscale-kalender-frankrijk/';
+const TAXE_FONCIERE_URL = 'https://infofrankrijk.com/de-taxe-fonciere-onroerendgoedbelasting/';
+const TAXE_DHABITATION_URL = 'https://infofrankrijk.com/taxe-dhabitation-tweede-woning/';
 const BRIEFHULP_URL = 'https://briefhulp-fr.vercel.app';
 const GEMEENTE_BELASTING_URL = 'https://www.impots.gouv.fr/particulier';
 const SERVICE_PUBLIC_TH = 'https://www.service-public.gouv.fr/particuliers/vosdroits/F42';
@@ -460,6 +462,10 @@ function renderUitkomst(g) {
   const meer = h('button', { type: 'button', class: 'klap niet-meer', 'aria-expanded': 'false' }, 'Meer');
   meer.addEventListener('click', () => { const open = niet.classList.toggle('open'); meer.setAttribute('aria-expanded', String(open)); meer.textContent = open ? 'Minder' : 'Meer'; meldHoogte(); });
   wrap.append(h('div', { class: 'blok' }, h('h3', {}, 'Wat deze tool niet weet'), h('p', { class: 'niet-kort' }, 'Of uw cadastrale waarde klopt, ontheffing van de opslag, grond bij het huis. ', meer), niet));
+
+  const meerLezen = [h('a', { href: TAXE_FONCIERE_URL, target: '_blank', rel: 'noopener' }, 'Meer over de taxe foncière')];
+  if (staat.situatie !== 'hoofdverblijf') meerLezen.push(' · ', h('a', { href: TAXE_DHABITATION_URL, target: '_blank', rel: 'noopener' }, 'Meer over de taxe d\'habitation op een tweede woning'));
+  wrap.append(h('p', { class: 'links' }, ...meerLezen));
 
   // Knoppen: één primaire actie (Opslaan in DossierFrankrijk), in één stap; daaronder de rest.
   const status = h('p', { class: 'status-regel', role: 'status' });
