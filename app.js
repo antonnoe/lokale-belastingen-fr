@@ -288,7 +288,7 @@ function dossierTekst(g, res, jaar, inv) {
   regels.push('', `Totaal per jaar: ${euro(res.totaal)} (ongeveer ${euro(res.perMaand)} per maand)`);
   regels.push('', 'Het bedrag op de aanslag kan enkele euro\'s afwijken door afronding.');
   regels.push('', `Raming met de tarieven van ${jaar}; de aanslag van ${jaar + 1} gebruikt de tarieven van dat jaar en kan afwijken.`);
-  regels.push(`Bron tarieven: DGFiP, Fiscalité locale des particuliers, Licence Ouverte 2.0. Gerekend met Peil, versie ${peil.versie}, stand ${standNl(peil.stand)}.`);
+  regels.push(`Bron tarieven: DGFiP, Fiscalité locale des particuliers, Licence Ouverte 2.0. Gerekend met Peil (dagelijks gecontroleerd tegen de officiële bronnen), versie ${peil.versie}, stand ${standNl(peil.stand)}.`);
   return regels.join('\n');
 }
 
@@ -487,7 +487,7 @@ function renderUitkomst(g) {
 
 function stempel(jaar) {
   const el = h('div', { class: 'stempel' });
-  const tekst = h('span', {}, 'Bron tarieven: ', h('a', { href: 'https://data.economie.gouv.fr/explore/dataset/fiscalite-locale-des-particuliers/', target: '_blank', rel: 'noopener' }, 'DGFiP, Fiscalité locale des particuliers'), `, Licence Ouverte 2.0, jaar ${jaar}.`);
+  const tekst = h('span', {}, 'Bron tarieven: ', h('a', { href: 'https://data.economie.gouv.fr/explore/dataset/fiscalite-locale-des-particuliers/', target: '_blank', rel: 'noopener' }, 'DGFiP, Fiscalité locale des particuliers'), `, Licence Ouverte 2.0, jaar ${jaar}. Gerekend met Peil (dagelijks gecontroleerd tegen de officiële bronnen), versie ${peil.versie}, stand ${standNl(peil.stand)}.`);
   el.append(tekst);
   const s = document.createElement('span');
   s.innerHTML = stempelHtml(peil.stand, peil.versie); // eigen vaste HTML uit peil.js, geen invoer van gebruikers
