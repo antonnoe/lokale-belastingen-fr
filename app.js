@@ -99,7 +99,7 @@ async function zoekNu() {
     treffers = zoekGemeenten(lijst, q);
     if (!treffers.length) {
       const sug = suggesties(lijst, q);
-      if (sug.length) { treffers = sug; toonLijst(sug, sug.length === 1 ? `Bedoelt u ${sug[0][1]}?` : 'Bedoelt u een van deze?'); }
+      if (sug.length) { treffers = sug; toonLijst(sug, sug.length === 1 ? `Bedoel je ${sug[0][1]}?` : 'Bedoel je een van deze?'); }
       else toonLijst([], 'Niet gevonden. Probeer de postcode, of de naam van de nieuwe gemeente als de uwe is samengevoegd.');
     } else toonLijst(treffers);
     actief = -1;
@@ -173,13 +173,13 @@ function leesVelden() {
   const rcm = $('rc-melding');
   if (staat.kommaVraag && staat.kommaVraag.id === 'rc') { rcm.textContent = ''; }
   else if (staat.rc !== null) {
-    if (staat.rc > 1000000 || staat.rc < 1) { rcm.textContent = 'Dit getal valt buiten wat gebruikelijk is (1 tot 1.000.000 euro). Controleer het op uw aanslag.'; staat.rc = null; }
-    else if (staat.rc < 300) rcm.textContent = 'Weet u het zeker? Dat is ongewoon laag voor een woning. Het gaat om het getal in de kolom Base, niet om het bedrag dat u moet betalen.';
+    if (staat.rc > 1000000 || staat.rc < 1) { rcm.textContent = 'Dit getal valt buiten wat gebruikelijk is (1 tot 1.000.000 euro). Controleer het op je aanslag.'; staat.rc = null; }
+    else if (staat.rc < 300) rcm.textContent = 'Weet je het zeker? Dat is ongewoon laag voor een woning. Het gaat om het getal in de kolom Base, niet om het bedrag dat je moet betalen.';
     else rcm.textContent = '';
   }
   const vlm = $('vl-melding');
   if (staat.kommaVraag && staat.kommaVraag.id === 'vl') vlm.textContent = '';
-  else if (staat.vl !== null && (staat.vl > 2000000 || staat.vl < 1)) { vlm.textContent = 'Dit getal valt buiten wat gebruikelijk is. Controleer het op uw aanslag.'; staat.vl = null; }
+  else if (staat.vl !== null && (staat.vl > 2000000 || staat.vl < 1)) { vlm.textContent = 'Dit getal valt buiten wat gebruikelijk is. Controleer het op je aanslag.'; staat.vl = null; }
   else if (staat.vl !== null) vlm.textContent = '';
   staat.situatie = (document.querySelector('input[name=situatie]:checked') || {}).value || 'tweede';
   staat.verhuur = $('verhuur').checked;
@@ -239,11 +239,11 @@ function lijnRijen(res, g, jaar) {
     : rij('Taxe foncière', 'Vul het revenu cadastral in om dit bedrag te zien.', null, 'nog niet', 'leeg'));
   const o = per.teom;
   if (o.status === 'berekend') rijen.push(rij('Huisvuilbelasting (TEOM)', `${euro(o.grondslag)} × ${procent(o.tarief)}`, bronRegel('teom', jaar), euro(o.bedrag)));
-  else if (o.reden === 'geen_tarief') rijen.push(rij('Huisvuilbelasting (TEOM)', `In het DGFiP-bestand staat voor ${g.naam} geen TEOM-tarief. Dat kan betekenen dat de gemeente een andere vorm van huisvuilheffing gebruikt (een redevance, of een tarief per zone). Kijk op uw aanslag.`, h('span', { class: 'bron' }, `DGFiP ${jaar}`), 'niet geteld', 'leeg'));
+  else if (o.reden === 'geen_tarief') rijen.push(rij('Huisvuilbelasting (TEOM)', `In het DGFiP-bestand staat voor ${g.naam} geen TEOM-tarief. Dat kan betekenen dat de gemeente een andere vorm van huisvuilheffing gebruikt (een redevance, of een tarief per zone). Kijk op je aanslag.`, h('span', { class: 'bron' }, `DGFiP ${jaar}`), 'niet geteld', 'leeg'));
   else rijen.push(rij('Huisvuilbelasting (TEOM)', 'Vul het revenu cadastral in om dit bedrag te zien.', null, 'nog niet', 'leeg'));
   const th = per.th;
   if (th.status === 'berekend') rijen.push(rij('Taxe d\'habitation, tweede woning', `cadastrale huurwaarde ${euro(th.grondslag)} × ${procent(th.tarief)}`, bronRegel('th', jaar), euro(th.bedrag)));
-  else if (th.status === 'hoofdverblijf') rijen.push(rij('Taxe d\'habitation', 'Voor een hoofdverblijf is de taxe d\'habitation afgeschaft. U betaalt hem dus niet.', null, euro(0), 'leeg'));
+  else if (th.status === 'hoofdverblijf') rijen.push(rij('Taxe d\'habitation', 'Voor een hoofdverblijf is de taxe d\'habitation afgeschaft. Je betaalt hem dus niet.', null, euro(0), 'leeg'));
   else if (th.status === 'leeg') rijen.push(rij('Taxe d\'habitation', 'Niet van toepassing op een woning die leeg en niet gemeubileerd is. Daarvoor kan een andere belasting gelden: zie "Wat deze tool niet weet".', null, 'niet geteld', 'leeg'));
   else rijen.push(rij('Taxe d\'habitation, tweede woning', 'Vul het revenu cadastral in (of de valeur locative) om dit bedrag te zien.', null, 'nog niet', 'leeg'));
   const m = per.majoratie;
@@ -269,7 +269,7 @@ function renderTarieven(g) {
     h('li', {}, fr('Taxe d\'habitation'), ` ${procent(w.th)} (alleen voor een tweede woning)`),
     h('li', {}, fr('Opslag tweede woning (majoration)'), w.majoratie ? ` ja, ${new Intl.NumberFormat('nl-NL').format(w.majoratie)} % op het gemeentedeel` : ' nee, deze gemeente heft geen opslag'));
   return h('div', {}, h('h2', {}, `Tarieven in ${g.naam}, ${jaar}`),
-    h('div', { class: 'jaarnoot' }, 'Dit zijn de tarieven van de gemeente. Vul hiernaast het revenu cadastral in om te zien wat dat voor uw woning betekent.'),
+    h('div', { class: 'jaarnoot' }, 'Dit zijn de tarieven van de gemeente. Vul hiernaast het revenu cadastral in om te zien wat dat voor je woning betekent.'),
     h('div', { class: 'blok' }, lijst));
 }
 
@@ -304,7 +304,7 @@ async function naarDossier(knop, statusEl, g, res, jaar, inv) {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const { id } = await r.json();
     if (!id) throw new Error('geen id');
-    statusEl.replaceChildren(openKnop(DOSSIER_IMPORT + encodeURIComponent(id), 'Open in DossierFrankrijk'), h('p', { class: 'hulp' }, 'Uw berekening staat klaar. Kies daar de map waarin u hem bewaart.'));
+    statusEl.replaceChildren(openKnop(DOSSIER_IMPORT + encodeURIComponent(id), 'Open in DossierFrankrijk'), h('p', { class: 'hulp' }, 'Jouw berekening staat klaar. Kies daar de map waarin je hem bewaart.'));
   } catch {
     // Zelfde terugval als Café Claude: een gewone link met de tekst erin.
     const u = DOSSIER_NIEUW + new URLSearchParams({ titel, inhoud: inhoud.slice(0, 1800) }).toString();
@@ -351,25 +351,25 @@ function renderVergelijk(res, jaarVerschil) {
   if (staat.aanslag === null) return null;
   const v = vergelijk(res, staat.aanslag, { jaarVerschil });
   if (!v) return null;
-  const doos = h('div', { class: 'blok vergelijk' }, h('h3', {}, 'Vergelijking met uw aanslag'));
+  const doos = h('div', { class: 'blok vergelijk' }, h('h3', {}, 'Vergelijking met je aanslag'));
   if (v.uitkomst === 'gelijk') {
-    doos.append(h('p', { class: 'kop-uitkomst' }, `Uw aanslag (${euro(staat.aanslag)}) komt overeen met de raming (${euro(res.totaal)}).`));
+    doos.append(h('p', { class: 'kop-uitkomst' }, `Jouw aanslag (${euro(staat.aanslag)}) komt overeen met de raming (${euro(res.totaal)}).`));
     return doos;
   }
   const abs = euro(Math.abs(v.verschil));
   const pct = v.pct !== null ? ` (${new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 0 }).format(Math.abs(v.pct))} procent)` : '';
-  doos.append(h('p', { class: 'kop-uitkomst' }, `Uw aanslag is ${abs}${pct} ${v.verschil > 0 ? 'hoger' : 'lager'} dan de raming van ${euro(res.totaal)}.`));
+  doos.append(h('p', { class: 'kop-uitkomst' }, `Jouw aanslag is ${abs}${pct} ${v.verschil > 0 ? 'hoger' : 'lager'} dan de raming van ${euro(res.totaal)}.`));
   const tekst = {
-    jaar: 'De tarieven in deze tool zijn die van het laatste gepubliceerde jaar; uw aanslag gebruikt de tarieven van dit jaar. Gemeenten stemmen hun tarief vóór 15 april.',
+    jaar: 'De tarieven in deze tool zijn die van het laatste gepubliceerde jaar; je aanslag gebruikt de tarieven van dit jaar. Gemeenten stemmen hun tarief vóór 15 april.',
     regel_ontbreekt: 'Een of meer regels konden niet worden meegeteld (zie de tabel). Dat verklaart een deel van het verschil.',
-    beheerskosten: 'De beheerskosten (frais de gestion) zijn niet meegeteld en staan wel op uw aanslag.',
+    beheerskosten: 'De beheerskosten (frais de gestion) zijn niet meegeteld en staan wel op je aanslag.',
     grond_bijgebouw: 'Een afwijkende grondslag: grond bij het huis (taxe foncière non bâti) of bijgebouwen met een eigen waarde staan niet in deze berekening.',
-    vrijstelling: 'Een vrijstelling of ontheffing kan op uw aanslag zijn toegepast, bijvoorbeeld een tijdelijke vrijstelling of ontheffing van de opslag. Dan is een lagere aanslag terecht.',
+    vrijstelling: 'Een vrijstelling of ontheffing kan op je aanslag zijn toegepast, bijvoorbeeld een tijdelijke vrijstelling of ontheffing van de opslag. Dan is een lagere aanslag terecht.',
     fout: 'Een fout in de aanslag. Dat komt voor, maar kijk eerst naar de andere oorzaken.',
   };
   doos.append(h('p', {}, 'Waarschijnlijke oorzaken, in deze volgorde:'), h('ol', {}, v.oorzaken.map((o) => h('li', {}, tekst[o]))));
   if (v.briefhulp) {
-    doos.append(h('p', {}, 'Het verschil is groot en komt niet uit de tarieven. ', peil && peil.bezwaar ? `Tegen een aanslag taxe foncière of taxe d'habitation kunt u bezwaar maken, ${peil.bezwaar.weergave}. ` : '', h('a', { href: BRIEFHULP_URL, target: '_blank', rel: 'noopener' }, 'Briefhulp FR helpt u met de brief'), '. Twijfelt u over de grondslag, vraag het dan aan het centre des impôts fonciers van de gemeente.'));
+    doos.append(h('p', {}, 'Het verschil is groot en komt niet uit de tarieven. ', peil && peil.bezwaar ? `Tegen een aanslag taxe foncière of taxe d'habitation kun je bezwaar maken, ${peil.bezwaar.weergave}. ` : '', h('a', { href: BRIEFHULP_URL, target: '_blank', rel: 'noopener' }, 'Briefhulp FR helpt je met de brief'), '. Twijfel je over de grondslag, vraag het dan aan het centre des impôts fonciers van de gemeente.'));
   }
   return doos;
 }
@@ -388,8 +388,8 @@ function renderUitkomst(g) {
       ja.addEventListener('click', () => { $(kv.id).value = formatGetal(kv.getal); leesVelden(); bewaarInvoer(); render(); });
       const nee = h('button', { type: 'button', class: 'tekstlink' }, `Nee, ik bedoel ${formatGetal(leesGetal(kv.ruw))} euro`);
       nee.addEventListener('click', () => { staat.kommaNee = kv.ruw; leesVelden(); render(); });
-      wrap.append(h('h2', {}, `Bedoelt u ${euro(kv.getal)}?`),
-        h('p', {}, `U typte "${kv.ruw}". Met een komma leest de tool dat als ${formatGetal(leesGetal(kv.ruw))} euro, en dan blijft de uitkomst onder de € 10. Meestal bedoelt u dan ${euro(kv.getal)}, met de komma als scheiding van de duizendtallen.`),
+      wrap.append(h('h2', {}, `Bedoel je ${euro(kv.getal)}?`),
+        h('p', {}, `Je typte "${kv.ruw}". Met een komma leest de tool dat als ${formatGetal(leesGetal(kv.ruw))} euro, en dan blijft de uitkomst onder de € 10. Meestal bedoel je dan ${euro(kv.getal)}, met de komma als scheiding van de duizendtallen.`),
         h('div', { class: 'knoppen' }, ja), h('p', { class: 'links' }, nee));
       return wrap;
     }
@@ -398,12 +398,12 @@ function renderUitkomst(g) {
   wrap.append(h('h2', {}, heeftGrond ? `Ongeveer ${euro(res.totaal)} per jaar` : `Tarieven in ${g.naam}, ${jaar}`));
   wrap.append(h('div', { class: 'jaarnoot' },
     h('span', {}, 'Raming met de tarieven van '), fr(String(jaar)),
-    `, het laatste jaar dat de Franse belastingdienst heeft gepubliceerd. Uw aanslag ${jaar + 1} gebruikt de tarieven van ${jaar + 1}; die staan op de aanslag zelf en kunnen afwijken.`,
+    `, het laatste jaar dat de Franse belastingdienst heeft gepubliceerd. Jouw aanslag ${jaar + 1} gebruikt de tarieven van ${jaar + 1}; die staan op de aanslag zelf en kunnen afwijken.`,
     res.frais.geteld ? '' : ' Beheerskosten zijn nog niet meegeteld.'));
   const fp = peil && peil.factorPercentage != null ? new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 1 }).format(peil.factorPercentage) : null;
-  if (res.grondslag.afgeleid === 'vl') wrap.append(h('p', { class: 'hulp' }, `U vulde alleen het revenu cadastral in. De valeur locative is daaruit afgeleid (het revenu cadastral is ${fp} % van de valeur locative, Peil). Staat op uw aanslag taxe d'habitation een ander bedrag, vul dat dan in via "Ik heb alleen mijn aanslag taxe d'habitation".`));
-  if (res.grondslag.afgeleid === 'rc') wrap.append(h('p', { class: 'hulp' }, `U vulde alleen de valeur locative in. Het revenu cadastral is ${fp} % daarvan (Peil); dat is hier gebruikt voor de taxe foncière en de TEOM.`));
-  if (staat.situatie === 'tweede' && res.grondslag.vl === null && res.grondslag.rc !== null) wrap.append(h('p', { class: 'melding' }, 'Zonder de verhouding tussen revenu cadastral en valeur locative uit Peil kan de tool de taxe d\'habitation niet afleiden. Vul de valeur locative van uw aanslag taxe d\'habitation in.'));
+  if (res.grondslag.afgeleid === 'vl') wrap.append(h('p', { class: 'hulp' }, `Je vulde alleen het revenu cadastral in. De valeur locative is daaruit afgeleid (het revenu cadastral is ${fp} % van de valeur locative, Peil). Staat op je aanslag taxe d'habitation een ander bedrag, vul dat dan in via "Ik heb alleen mijn aanslag taxe d'habitation".`));
+  if (res.grondslag.afgeleid === 'rc') wrap.append(h('p', { class: 'hulp' }, `Je vulde alleen de valeur locative in. Het revenu cadastral is ${fp} % daarvan (Peil); dat is hier gebruikt voor de taxe foncière en de TEOM.`));
+  if (staat.situatie === 'tweede' && res.grondslag.vl === null && res.grondslag.rc !== null) wrap.append(h('p', { class: 'melding' }, 'Zonder de verhouding tussen revenu cadastral en valeur locative uit Peil kan de tool de taxe d\'habitation niet afleiden. Vul de valeur locative van je aanslag taxe d\'habitation in.'));
 
   if (!heeftGrond) { wrap.append(renderTarieven(g).querySelector('.blok')); return wrap; }
 
@@ -411,7 +411,7 @@ function renderUitkomst(g) {
     h('caption', { class: 'sr-only', style: 'position:absolute;left:-9999px' }, 'Lokale belastingen per jaar'),
     h('tbody', {}, lijnRijen(res, g, jaar),
       h('tr', { class: 'totaal' }, h('th', { scope: 'row' }, 'Totaal per jaar'), h('td', {}, euro(res.totaal)))));
-  wrap.append(tabel, h('p', { class: 'maand' }, `Reserveer ongeveer ${euro(res.perMaand)} per maand`), h('p', { class: 'afronding' }, 'Per regel afgerond op hele euro\'s, zoals op de aanslag. Het bedrag op uw aanslag kan daardoor enkele euro\'s afwijken.'));
+  wrap.append(tabel, h('p', { class: 'maand' }, `Reserveer ongeveer ${euro(res.perMaand)} per maand`), h('p', { class: 'afronding' }, 'Per regel afgerond op hele euro\'s, zoals op de aanslag. Het bedrag op je aanslag kan daardoor enkele euro\'s afwijken.'));
   if (res.onvolledig) wrap.append(h('p', { class: 'melding' }, 'Let op: een of meer regels zijn niet meegeteld. Het totaal is dus te laag.'));
 
   // Wat verandert er?
@@ -441,7 +441,7 @@ function renderUitkomst(g) {
     const tf0 = g.jaren[vorig][0], tf1 = g.jaren[jaar][0];
     if (tf0 != null && tf1 != null) zinnen.push(tf0 === tf1 ? `Het tarief taxe foncière bleef in ${jaar} gelijk.` : `Het tarief taxe foncière ging in ${jaar} van ${procent(tf0)} naar ${procent(tf1)}.`);
   }
-  zinnen.push('Uw grondslag stijgt met de herwaardering; of het tarief stijgt beslist de gemeente vóór 15 april.');
+  zinnen.push('Jouw grondslag stijgt met de herwaardering; of het tarief stijgt beslist de gemeente vóór 15 april.');
   verandert.append(h('p', {}, zinnen.join(' ')));
   wrap.append(verandert);
   let jaarVerschil = null;
@@ -452,16 +452,16 @@ function renderUitkomst(g) {
 
   // Wat de tool niet weet
   const niet = h('ul', { class: 'niet-lijst' },
-    h('li', {}, 'Of uw cadastrale waarde klopt. Controle via ', fr('Gérer mes biens immobiliers'), ' op impots.gouv.fr, of bij het centre des impôts fonciers.'),
-    h('li', {}, 'Ontheffing van de opslag (werk, verblijf in een zorginstelling, andere reden buiten uw wil). Uitleg en voorwaarden: ', h('a', { href: SERVICE_PUBLIC_TH, target: '_blank', rel: 'noopener' }, 'service-public.fr'), '.'),
+    h('li', {}, 'Of je cadastrale waarde klopt. Controle via ', fr('Gérer mes biens immobiliers'), ' op impots.gouv.fr, of bij het centre des impôts fonciers.'),
+    h('li', {}, 'Ontheffing van de opslag (werk, verblijf in een zorginstelling, andere reden buiten je wil). Uitleg en voorwaarden: ', h('a', { href: SERVICE_PUBLIC_TH, target: '_blank', rel: 'noopener' }, 'service-public.fr'), '.'),
     h('li', {}, 'Grond bij het huis (taxe foncière non bâti) en bijgebouwen met een eigen waarde.'),
     h('li', {}, 'Bezit via een SCI of andere vennootschap: vraag dat aan de notaris of een expert-comptable.'));
   if (staat.situatie === 'leeg') niet.append(h('li', { class: 'sit' }, fr('Leegstand: '), 'voor een woning die leeg en niet gemeubileerd is kan een taxe sur les logements vacants of een taxe d\'habitation op leegstand gelden, afhankelijk van de gemeente en van feiten die deze tool niet kan toetsen. Navraag bij het centre des impôts of de notaris.'));
-  if (staat.situatie === 'hoofdverblijf') niet.append(h('li', { class: 'sit' }, fr('Hoofdverblijf: '), 'vrijstellingen en kortingen voor ouderen en lage inkomens op de taxe foncière hangen af van uw inkomen en leeftijd en zijn niet meegerekend.'));
-  if (staat.verhuur) niet.append(h('li', { class: 'sit' }, fr('Verhuur: '), 'de TEOM kunt u in principe doorberekenen aan een huurder. Voor een gîte, de toeristenbelasting (taxe de séjour) en de regels voor een meublé de tourisme verwijzen wij naar GîteKompas. Dat valt buiten deze berekening.'));
+  if (staat.situatie === 'hoofdverblijf') niet.append(h('li', { class: 'sit' }, fr('Hoofdverblijf: '), 'vrijstellingen en kortingen voor ouderen en lage inkomens op de taxe foncière hangen af van je inkomen en leeftijd en zijn niet meegerekend.'));
+  if (staat.verhuur) niet.append(h('li', { class: 'sit' }, fr('Verhuur: '), 'de TEOM kun je in principe doorberekenen aan een huurder. Voor een gîte, de toeristenbelasting (taxe de séjour) en de regels voor een meublé de tourisme verwijzen wij naar GîteKompas. Dat valt buiten deze berekening.'));
   const meer = h('button', { type: 'button', class: 'klap niet-meer', 'aria-expanded': 'false' }, 'Meer');
   meer.addEventListener('click', () => { const open = niet.classList.toggle('open'); meer.setAttribute('aria-expanded', String(open)); meer.textContent = open ? 'Minder' : 'Meer'; meldHoogte(); });
-  wrap.append(h('div', { class: 'blok' }, h('h3', {}, 'Wat deze tool niet weet'), h('p', { class: 'niet-kort' }, 'Of uw cadastrale waarde klopt, ontheffing van de opslag, grond bij het huis. ', meer), niet));
+  wrap.append(h('div', { class: 'blok' }, h('h3', {}, 'Wat deze tool niet weet'), h('p', { class: 'niet-kort' }, 'Of je cadastrale waarde klopt, ontheffing van de opslag, grond bij het huis. ', meer), niet));
 
   const meerLezen = [h('a', { href: TAXE_FONCIERE_URL, target: '_blank', rel: 'noopener' }, 'Meer over de taxe foncière')];
   if (staat.situatie !== 'hoofdverblijf') meerLezen.push(' · ', h('a', { href: TAXE_DHABITATION_URL, target: '_blank', rel: 'noopener' }, 'Meer over de taxe d\'habitation op een tweede woning'));
@@ -477,7 +477,7 @@ function renderUitkomst(g) {
   klopt.addEventListener('click', () => { schakel('aanslag-knop', 'aanslag-blok', true); $('aanslag').focus(); $('aanslag').scrollIntoView({ block: 'center' }); });
   const datums = h('a', { class: 'btn', href: KALENDER_URL, target: '_blank', rel: 'noopener' }, 'Wanneer moet ik betalen?');
   const bewaarLink = h('button', { type: 'button', class: 'tekstlink' }, 'Bewaar op dit toestel');
-  bewaarLink.addEventListener('click', () => { bewaarSnapshot(g, res, jaar); status.className = 'status-regel'; status.textContent = 'Bewaard op dit toestel. Alleen u ziet dit, het gaat niet naar een server.'; renderBewaard(bewaardEl); });
+  bewaarLink.addEventListener('click', () => { bewaarSnapshot(g, res, jaar); status.className = 'status-regel'; status.textContent = 'Bewaard op dit toestel. Alleen jij ziet dit, het gaat niet naar een server.'; renderBewaard(bewaardEl); });
   wrap.append(h('div', { class: 'knoppen' }, dossierKnop, dossierStatus, klopt, datums), h('p', { class: 'links' }, bewaarLink), status, bewaardEl);
   renderBewaard(bewaardEl);
 
@@ -499,7 +499,7 @@ function render() {
   if (!peil) return;
   uit.replaceChildren();
   if (!staat.gemeente) {
-    uit.append(h('h2', {}, 'Wat u hier krijgt'), h('p', { class: 'leeg-bericht' }, 'Kies links uw gemeente. U ziet dan meteen de tarieven en of er een opslag op tweede woningen geldt. Met één getal van uw aanslag, het revenu cadastral, rekent de tool daarna uit wat u per jaar betaalt aan taxe foncière, huisvuilbelasting en taxe d\'habitation.'));
+    uit.append(h('h2', {}, 'Wat je hier krijgt'), h('p', { class: 'leeg-bericht' }, 'Kies links je gemeente. Je ziet dan meteen de tarieven en of er een opslag op tweede woningen geldt. Met één getal van je aanslag, het revenu cadastral, rekent de tool daarna uit wat je per jaar betaalt aan taxe foncière, huisvuilbelasting en taxe d\'habitation.'));
   } else {
     uit.append(renderUitkomst(staat.gemeente));
   }
@@ -514,8 +514,10 @@ function meldHoogte() {
   if (hoogte === laatsteHoogte) return;
   laatsteHoogte = hoogte;
   try { window.parent.postMessage({ type: 'lokale-belastingen:hoogte', hoogte }, '*'); } catch { /* niets */ }
+  try { window.parent.postMessage({ type: 'if-iframe-height', height: hoogte }, '*'); } catch { /* niets */ }
 }
 if (typeof ResizeObserver !== 'undefined') new ResizeObserver(meldHoogte).observe(document.body);
+window.addEventListener('load', meldHoogte);
 
 /* ---------- Start ---------- */
 async function start() {

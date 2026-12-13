@@ -20,6 +20,6 @@ Rekentool "Wat kost mijn huis aan lokale belasting?": taxe foncière, huisvuilbe
 - Werk direct op main.
 
 ## Inbedding
-- Iframe in Infofrankrijk; de tool meldt zijn hoogte met postMessage `{type:'lokale-belastingen:hoogte', hoogte}`.
+- Iframe in Infofrankrijk; de tool meldt zijn hoogte met postMessage `{type:'if-iframe-height', height}` en, voor oudere luisteraars, `{type:'lokale-belastingen:hoogte', hoogte}`.
 - Voorinvullen: `?insee=64213` of `?postcode=64250`. Module-weergave voor Infopoche: `?weergave=module`.
 - Opslaan in DossierFrankrijk: zelfde mechanisme als Café Claude (POST naar `https://www.dossierfrankrijk.nl/api/pending`, daarna `/importeer?id=`); het adres van de tool moet in `allowedOrigins` van dossierfrankrijk staan.
